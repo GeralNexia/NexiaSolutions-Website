@@ -80,7 +80,7 @@ export const es: Dictionary = {
     title: "Una factura, antes y después",
     description: "Lo que ocurre con una factura de proveedor que llega por email.",
     manualLabel: "Hoy, a mano",
-    autoLabel: "Con la automatización",
+    autoLabel: "Con Nexia",
     manualSteps: [
       "Abrir el email y descargar el PDF",
       "Leer la factura línea a línea",

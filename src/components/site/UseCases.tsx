@@ -5,7 +5,7 @@ export function UseCases() {
   const { t } = useI18n();
   const u = t.useCases;
   return (
-    <section id="casos" className="border-t border-border bg-surface py-20 lg:py-24">
+    <section id="casos" className="border-t border-border py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <SectionHeading title={u.title} />
         <dl className="mt-10 grid gap-x-16 md:grid-cols-2">

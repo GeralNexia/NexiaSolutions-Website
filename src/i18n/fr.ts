@@ -81,7 +81,7 @@ export const fr: Dictionary = {
     title: "Une facture, avant et après",
     description: "Ce qui arrive à une facture fournisseur reçue par e-mail.",
     manualLabel: "Aujourd'hui, à la main",
-    autoLabel: "Avec l'automatisation",
+    autoLabel: "Avec Nexia",
     manualSteps: [
       "Ouvrir l'e-mail et télécharger le PDF",
       "Lire la facture ligne par ligne",

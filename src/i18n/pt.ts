@@ -78,7 +78,7 @@ export const pt = {
     title: "Uma fatura, antes e depois",
     description: "O que acontece a uma fatura de fornecedor que chega por email.",
     manualLabel: "Hoje, à mão",
-    autoLabel: "Com a automação",
+    autoLabel: "Com a Nexia",
     manualSteps: [
       "Abrir o email e descarregar o PDF",
       "Ler a fatura linha a linha",

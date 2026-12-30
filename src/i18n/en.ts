@@ -80,7 +80,7 @@ export const en: Dictionary = {
     title: "One invoice, before and after",
     description: "What happens to a supplier invoice that arrives by email.",
     manualLabel: "Today, by hand",
-    autoLabel: "With automation",
+    autoLabel: "With Nexia",
     manualSteps: [
       "Open the email and download the PDF",
       "Read the invoice line by line",

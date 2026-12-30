@@ -1,69 +1,125 @@
+import { useState } from "react";
 import { SectionHeading } from "./SectionHeading";
 import { useI18n } from "@/i18n";
+import { cn } from "@/lib/utils";
 
-/** O mesmo processo (uma fatura recebida por email) feito à mão e com automação. */
+type Mode = "manual" | "auto";
+
+/**
+ * O mesmo processo (uma fatura recebida por email) feito à mão e com automação.
+ * As duas versões ocupam o mesmo espaço, para a página não saltar ao alternar.
+ */
 export function BeforeAfter() {
   const { t } = useI18n();
   const b = t.beforeAfter;
-  return (
-    <section id="antes-depois" className="border-t border-border py-20 lg:py-28">
-      <div className="mx-auto max-w-6xl px-5 lg:px-8">
-        <SectionHeading title={b.title} description={b.description} />
+  const [mode, setMode] = useState<Mode>("manual");
+  const auto = mode === "auto";
+  const metrics = auto ? b.autoMetrics : b.manualMetrics;
 
-        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
-          <Steps title={b.manualLabel} steps={b.manualSteps} />
-          <Steps title={b.autoLabel} steps={b.autoSteps} highlight />
+  return (
+    <section id="antes-depois" className="border-t border-border bg-surface py-20 lg:py-28">
+      <div className="mx-auto max-w-6xl px-5 lg:px-8">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <SectionHeading title={b.title} description={b.description} />
+          <div
+            role="group"
+            aria-label={b.title}
+            className="grid shrink-0 grid-cols-2 rounded-xl border border-border bg-card p-1"
+          >
+            {(["manual", "auto"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={mode === m}
+                onClick={() => setMode(m)}
+                className={cn(
+                  "cursor-pointer rounded-lg px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  mode !== m && "text-muted-foreground hover:text-foreground",
+                  mode === m && m === "manual" && "bg-foreground text-background",
+                  mode === m && m === "auto" && "bg-primary text-primary-foreground",
+                )}
+              >
+                {m === "auto" ? b.autoLabel : b.manualLabel}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <table className="mt-14 w-full table-fixed border-collapse text-left text-sm sm:text-base">
-          <thead>
-            <tr className="border-b-2 border-foreground align-bottom">
-              <td className="py-3" />
-              <th scope="col" className="py-3 pr-3 font-semibold">
-                {b.manualLabel}
-              </th>
-              <th scope="col" className="py-3 font-semibold text-primary">
-                {b.autoLabel}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
+        <div className="mt-10 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+          <div
+            className={cn(
+              "grid rounded-xl border bg-card p-4 transition-colors sm:p-7",
+              auto ? "border-primary" : "border-border",
+            )}
+          >
+            <Steps steps={b.manualSteps} active={!auto} />
+            <Steps steps={b.autoSteps} active={auto} highlight />
+          </div>
+
+          <dl className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 lg:gap-5">
             {b.metricLabels.map((label, i) => (
-              <tr key={label} className="border-b border-border align-top">
-                <th scope="row" className="py-3 pr-3 font-normal text-muted-foreground">
-                  {label}
-                </th>
-                <td className="py-3 pr-3">{b.manualMetrics[i]}</td>
-                <td className="py-3 font-medium">{b.autoMetrics[i]}</td>
-              </tr>
+              <div
+                key={label}
+                className={cn(
+                  "flex flex-col justify-center rounded-xl border bg-card px-6 py-5 transition-colors",
+                  auto ? "border-primary" : "border-border",
+                )}
+              >
+                <dt className="text-sm text-muted-foreground">{label}</dt>
+                <dd
+                  className={cn(
+                    "mt-1 text-xl font-semibold tracking-tight transition-colors lg:text-2xl",
+                    auto && "text-primary",
+                  )}
+                >
+                  {metrics[i]}
+                </dd>
+              </div>
             ))}
-          </tbody>
-        </table>
-        <p className="mt-4 text-sm text-muted-foreground">{b.note}</p>
+          </dl>
+        </div>
+        <p className="mt-5 text-sm text-muted-foreground">{b.note}</p>
       </div>
     </section>
   );
 }
 
 function Steps({
-  title,
   steps,
+  active,
   highlight = false,
 }: {
-  title: string;
   steps: string[];
+  active: boolean;
   highlight?: boolean;
 }) {
   return (
-    <div className={highlight ? "border-l-2 border-primary pl-6" : "border-l-2 border-border pl-6"}>
-      <h3 className="text-lg font-semibold">{title}</h3>
-      <ol className="mt-4 list-decimal space-y-3 pl-5 marker:text-muted-foreground">
-        {steps.map((step) => (
-          <li key={step} className="pl-1.5">
-            {step}
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol
+      className={cn(
+        "col-start-1 row-start-1 grid auto-rows-fr gap-3 transition-opacity duration-200",
+        !active && "invisible opacity-0",
+      )}
+    >
+      {steps.map((step, i) => (
+        <li
+          key={step}
+          className={cn(
+            "flex items-center gap-4 rounded-lg border px-4 py-3",
+            highlight ? "border-primary/30 bg-card" : "border-border bg-surface",
+          )}
+        >
+          <span
+            aria-hidden
+            className={cn(
+              "flex size-8 shrink-0 items-center justify-center rounded-md text-sm font-semibold",
+              highlight ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+            )}
+          >
+            {i + 1}
+          </span>
+          <span className="font-medium">{step}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
