@@ -14,136 +14,57 @@
       } catch (e) {}
     </script>
     <style>
-      :root {
-        --bg: #ffffff;
-        --fg: #0f172a;
-        --muted: #64748b;
-        --border: #e2e8f0;
-        --card: #ffffff;
-        --primary: #2563eb;
-        --primary-glow: #60a5fa;
-        --glow: rgba(96, 165, 250, 0.22);
-      }
-      .dark {
-        --bg: #0b1020;
-        --fg: #f8fafc;
-        --muted: #a7b3c7;
-        --border: rgba(255, 255, 255, 0.12);
-        --card: #111830;
-        --primary: #3b82f6;
-        --primary-glow: #93c5fd;
-        --glow: rgba(96, 165, 250, 0.16);
-      }
+      :root { --bg: #fff; --fg: #0f172a; --muted: #64748b; --border: #e2e8f0; --primary: #155dfc; --on-primary: #fff; }
+      .dark { --bg: #060b18; --fg: #f8fafc; --muted: #a7b3c7; --border: rgba(255, 255, 255, 0.16); --primary: #3b7bff; --on-primary: #060b18; }
       * { box-sizing: border-box; }
-      html, body { height: 100%; }
       body {
-        margin: 0;
-        font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        background: var(--bg);
-        color: var(--fg);
-        -webkit-font-smoothing: antialiased;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        padding: 64px 20px;
-        position: relative;
-        overflow-x: hidden;
+        margin: 0; min-height: 100vh; padding: 64px 20px; display: flex; align-items: center;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg); color: var(--fg);
       }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background: radial-gradient(60% 60% at 70% 20%, var(--glow), transparent 70%);
-        pointer-events: none;
-      }
-      body::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background-image:
-          linear-gradient(to right, var(--border) 1px, transparent 1px),
-          linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-        background-size: 56px 56px;
-        -webkit-mask-image: radial-gradient(60% 60% at 50% 30%, black, transparent 100%);
-        mask-image: radial-gradient(60% 60% at 50% 30%, black, transparent 100%);
-        opacity: 0.6;
-        pointer-events: none;
-      }
-      main { position: relative; z-index: 1; max-width: 560px; width: 100%; text-align: center; }
-      .brand {
-        display: inline-flex; align-items: center; gap: 10px;
-        color: var(--fg); text-decoration: none; font-size: 18px; font-weight: 600; letter-spacing: -0.01em;
-      }
-      .brand img { height: 36px; width: auto; border-radius: 10px; }
-      .brand span { color: var(--muted); font-weight: 400; }
-      .code {
-        margin: 40px 0 0;
-        font-size: clamp(96px, 22vw, 136px);
-        font-weight: 800;
-        line-height: 1;
-        letter-spacing: -0.05em;
-        background: linear-gradient(135deg, var(--primary), var(--primary-glow));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-      h1 { margin: 16px 0 0; font-size: clamp(22px, 4vw, 28px); font-weight: 600; letter-spacing: -0.02em; }
-      p.lead { margin: 12px auto 0; max-width: 440px; color: var(--muted); font-size: 15px; line-height: 1.65; }
-      .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      main { width: 100%; max-width: 576px; margin: 0 auto; }
+      a { color: inherit; text-underline-offset: 4px; }
+      a:hover { color: var(--primary); }
+      a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 18px; font-weight: 600; }
+      .brand img { height: 36px; border-radius: 6px; }
+      .code { margin: 48px 0 0; font-size: 18px; font-weight: 600; color: var(--primary); }
+      h1 { margin: 8px 0 0; font-size: 36px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+      .lead { margin: 12px 0 0; color: var(--muted); font-size: 18px; line-height: 1.6; }
+      .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
       .btn {
-        display: inline-flex; align-items: center; justify-content: center;
-        height: 44px; padding: 0 24px; border-radius: 10px;
-        font-size: 14px; font-weight: 500; text-decoration: none;
-        transition: transform 0.3s, filter 0.3s, border-color 0.3s;
+        display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 6px;
+        border: 1px solid var(--border); font-size: 14px; font-weight: 500; text-decoration: none;
       }
-      .btn:hover { transform: translateY(-2px); }
-      .btn-primary {
-        color: #fff;
-        background: linear-gradient(135deg, var(--primary), var(--primary-glow));
-        box-shadow: 0 24px 60px -24px rgba(37, 99, 235, 0.55);
-      }
-      .btn-primary:hover { filter: brightness(1.1); }
-      .btn-ghost { color: var(--fg); border: 1px solid var(--border); background: var(--card); }
-      .btn-ghost:hover { border-color: var(--primary); }
+      .btn-primary, .btn-primary:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
       .more { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
-      .more small { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-      .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-      .chips a {
-        padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card);
-        color: var(--muted); font-size: 12px; text-decoration: none; transition: color 0.2s, border-color 0.2s;
-      }
-      .chips a:hover { color: var(--primary); border-color: var(--primary); }
-      footer { margin-top: 32px; color: var(--muted); font-size: 12px; }
-      footer a { color: inherit; }
-      .btn:focus-visible, .chips a:focus-visible, .brand:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+      .more small { color: var(--muted); font-size: 14px; }
+      .more nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+      footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
     </style>
   </head>
   <body>
     <main>
-      <a class="brand" href="/" aria-label="Nexia Solutions — início">
+      <a class="brand" href="/" aria-label="Nexia Solutions, início">
         <img src="/nexia-logo.png" alt="" />
-        Nexia <span>Solutions</span>
+        Nexia Solutions
       </a>
 
-      <p class="code" aria-hidden="true">404</p>
-      <h1 data-i18n="title">Esta página não foi automatizada… porque não existe.</h1>
-      <p class="lead" data-i18n="text">
-        A página que procura pode ter sido movida, removida ou o endereço pode estar incorreto.
-        Mas podemos ajudá-lo a encontrar o caminho certo.
-      </p>
+      <p class="code">404</p>
+      <h1 data-i18n="title">Página não encontrada</h1>
+      <p class="lead" data-i18n="text">O endereço pode estar errado ou a página já não existir.</p>
 
       <div class="actions">
         <a class="btn btn-primary" href="/" data-i18n="home">Voltar ao início</a>
-        <a class="btn btn-ghost" href="/contacto" data-i18n="cta">Pedir diagnóstico gratuito</a>
+        <a class="btn" href="/contacto" data-i18n="cta">Pedir diagnóstico gratuito</a>
       </div>
 
       <div class="more">
         <small data-i18n="maybe">Talvez procure</small>
-        <nav class="chips" aria-label="Ligações úteis">
+        <nav aria-label="Ligações úteis">
           <a href="/servicos" data-i18n="servicos">Serviços</a>
-          <a href="/como-trabalhamos" data-i18n="processo">Como Trabalhamos</a>
-          <a href="/faq">FAQ</a>
+          <a href="/como-trabalhamos" data-i18n="processo">Como trabalhamos</a>
+          <a href="/websites" data-i18n="websites">Websites</a>
           <a href="/contacto" data-i18n="contacto">Contacto</a>
           <a href="/politica-de-privacidade" data-i18n="privacy">Política de Privacidade</a>
           <a href="/livro-de-reclamacoes" data-i18n="book">Livro de Reclamações</a>
@@ -157,9 +78,9 @@
     <script>
       (function () {
         var dict = {
-          en: { page: "Page not found", title: "This page wasn't automated… because it doesn't exist.", text: "The page you're looking for may have been moved or removed, or the address may be incorrect. But we can help you find the right way.", home: "Back to home", cta: "Get a free assessment", maybe: "Maybe you're looking for", servicos: "Services", processo: "How We Work", contacto: "Contact", privacy: "Privacy Policy", book: "Complaints Book" },
-          fr: { page: "Page introuvable", title: "Cette page n'a pas été automatisée… car elle n'existe pas.", text: "La page que vous recherchez a peut-être été déplacée ou supprimée, ou l'adresse est incorrecte. Mais nous pouvons vous aider à retrouver votre chemin.", home: "Retour à l'accueil", cta: "Demander un diagnostic gratuit", maybe: "Vous cherchez peut-être", servicos: "Services", processo: "Notre méthode", contacto: "Contact", privacy: "Politique de confidentialité", book: "Livre de réclamations" },
-          es: { page: "Página no encontrada", title: "Esta página no se automatizó… porque no existe.", text: "Es posible que la página que busca se haya movido o eliminado, o que la dirección sea incorrecta. Pero podemos ayudarle a encontrar el camino correcto.", home: "Volver al inicio", cta: "Solicitar diagnóstico gratuito", maybe: "Quizás busca", servicos: "Servicios", processo: "Cómo Trabajamos", contacto: "Contacto", privacy: "Política de Privacidad", book: "Libro de Reclamaciones" }
+          en: { page: "Page not found", title: "Page not found", text: "The address may be wrong or the page may no longer exist.", websites: "Websites", home: "Back to home", cta: "Get a free assessment", maybe: "Maybe you're looking for", servicos: "Services", processo: "How we work", contacto: "Contact", privacy: "Privacy Policy", book: "Complaints Book" },
+          fr: { page: "Page introuvable", title: "Page introuvable", text: "L'adresse est peut-être incorrecte ou la page n'existe plus.", websites: "Sites web", home: "Retour à l'accueil", cta: "Demander un diagnostic gratuit", maybe: "Vous cherchez peut-être", servicos: "Services", processo: "Notre méthode", contacto: "Contact", privacy: "Politique de confidentialité", book: "Livre de réclamations" },
+          es: { page: "Página no encontrada", title: "Página no encontrada", text: "Puede que la dirección sea incorrecta o que la página ya no exista.", websites: "Webs", home: "Volver al inicio", cta: "Solicitar diagnóstico gratuito", maybe: "Quizás busca", servicos: "Servicios", processo: "Cómo trabajamos", contacto: "Contacto", privacy: "Política de Privacidad", book: "Libro de Reclamaciones" }
         };
         var lang = null;
         try { lang = localStorage.getItem("nexia-lang"); } catch (e) {}

@@ -4,15 +4,15 @@ import { useEffect } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { I18nProvider, useI18n } from "@/i18n";
-import { sectionHref } from "@/lib/navigation";
+import { SiteLink } from "@/components/site/SiteLink";
 import { CookieBanner } from "@/components/site/CookieBanner";
 
 function NotFoundComponent() {
   const { t, lang } = useI18n();
   const logoSrc = `${import.meta.env.BASE_URL}nexia-logo.png`;
-  const quickLinks = (["servicos", "processo", "faq", "contacto"] as const).map((id) => ({
+  const quickLinks = (["servicos", "websites", "processo", "contacto"] as const).map((id) => ({
+    id,
     label: t.nav.links[id],
-    href: sectionHref(id),
   }));
 
   useEffect(() => {
@@ -50,25 +50,25 @@ function NotFoundComponent() {
           >
             {t.notFound.home}
           </Link>
-          <a
-            href={sectionHref("contacto")}
+          <SiteLink
+            target="contacto"
             className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border px-6 text-sm font-medium text-foreground transition-colors hover:border-foreground"
           >
             {t.notFound.cta}
-          </a>
+          </SiteLink>
         </div>
 
         <div className="mt-10 border-t border-border pt-6">
           <p className="text-sm text-muted-foreground">{t.notFound.maybe}</p>
           <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
             {quickLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
+              <SiteLink
+                key={l.id}
+                target={l.id}
                 className="underline underline-offset-4 hover:text-primary"
               >
                 {l.label}
-              </a>
+              </SiteLink>
             ))}
           </div>
         </div>

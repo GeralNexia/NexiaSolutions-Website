@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 import { locales } from "@/lib/format";
-import { handleSectionClick, sectionHref } from "@/lib/navigation";
+import { SiteLink } from "./SiteLink";
 
 export function Hero() {
   const { t } = useI18n();
@@ -17,22 +17,14 @@ export function Hero() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Button size="xl" asChild>
-              <a
-                href={sectionHref("contacto")}
-                data-section-link
-                onClick={handleSectionClick("contacto")}
-              >
-                {t.hero.cta}
-              </a>
+              <SiteLink target="contacto">{t.hero.cta}</SiteLink>
             </Button>
-            <a
-              href={sectionHref("calculadora")}
-              data-section-link
-              onClick={handleSectionClick("calculadora")}
+            <SiteLink
+              target="calculadora"
               className="py-2 font-medium underline decoration-border decoration-2 underline-offset-6 transition-colors hover:decoration-primary"
             >
               {t.hero.ctaSecondary}
-            </a>
+            </SiteLink>
           </div>
         </div>
         <InvoiceExample />

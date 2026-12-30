@@ -1,6 +1,6 @@
 /**
  * Dados estruturados (schema.org) para o Google: identificação da empresa,
- * serviços e perguntas frequentes. São escritos diretamente no index.html
+ * serviços e perguntas frequentes. São escritos diretamente no HTML
  * durante a build (ver vite.config.ts), para não dependerem de JavaScript.
  *
  * Usa imports relativos porque também é carregado pelo vite.config.ts.
@@ -8,8 +8,8 @@
 import { pt } from "../i18n/pt";
 import { company } from "./company";
 
-export function structuredData() {
-  const organization = {
+export function organizationData() {
+  return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: company.brand,
@@ -43,16 +43,17 @@ export function structuredData() {
       "https://www.instagram.com/nexia__solutions",
     ],
   };
+}
 
-  const faq = {
+/** Perguntas frequentes de uma página. */
+export function faqData(items: { q: string; a: string }[]) {
+  return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: pt.faq.items.map((f) => ({
+    mainEntity: items.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
-
-  return [organization, faq];
 }

@@ -1,11 +1,12 @@
 import { SectionHeading } from "./SectionHeading";
+import { SiteLink } from "./SiteLink";
 import { useI18n } from "@/i18n";
 
 export function Services() {
   const { t } = useI18n();
   const s = t.services;
   return (
-    <section id="servicos" className="py-20 lg:py-28">
+    <section id="servicos" className="border-t border-border py-20 lg:py-28">
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <SectionHeading title={s.title} />
         <div className="mt-10 border-t-2 border-foreground">
@@ -17,7 +18,17 @@ export function Services() {
               <h3 className="text-2xl font-semibold tracking-tight md:max-lg:col-span-2">
                 {service.title}
               </h3>
-              <p className="leading-relaxed text-muted-foreground">{service.text}</p>
+              <div>
+                <p className="leading-relaxed text-muted-foreground">{service.text}</p>
+                {service === s.web && (
+                  <SiteLink
+                    target="websites"
+                    className="mt-3 inline-block font-medium underline underline-offset-4 hover:text-primary"
+                  >
+                    {t.websitesPage.link}
+                  </SiteLink>
+                )}
+              </div>
               <ul className="list-disc space-y-1.5 pl-5 marker:text-primary">
                 {service.items.map((it) => (
                   <li key={it}>{it}</li>

@@ -5,16 +5,14 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SectionHeading } from "./SectionHeading";
-import { useI18n } from "@/i18n";
 
-export function Faq() {
-  const { t } = useI18n();
+export function Faq({ title, items }: { title: string; items: { q: string; a: string }[] }) {
   return (
     <section id="faq" className="border-t border-border py-20 lg:py-28">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 lg:grid-cols-[1fr_1.8fr] lg:gap-20 lg:px-8">
-        <SectionHeading title={t.faq.title} />
+        <SectionHeading title={title} />
         <Accordion type="single" collapsible className="w-full border-t border-border">
-          {t.faq.items.map((f, i) => (
+          {items.map((f, i) => (
             <AccordionItem key={i} value={`faq-${i}`}>
               <AccordionTrigger className="py-5 text-left text-lg font-medium">
                 {f.q}

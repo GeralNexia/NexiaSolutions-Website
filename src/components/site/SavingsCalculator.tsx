@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "./SectionHeading";
+import { SiteLink } from "./SiteLink";
 import { useI18n } from "@/i18n";
 import { locales } from "@/lib/format";
-import { goToSection } from "@/lib/navigation";
 import { prefillContact } from "@/lib/contact-prefill";
 
 /** Pressupostos da estimativa (conservadores e explicados no ecrã). */
@@ -47,13 +47,12 @@ export function SavingsCalculator() {
         .replace("{money}", money(savedMoney))
         .replace("{savedHours}", num(savedHours)),
     });
-    goToSection("contacto");
   };
 
   return (
-    <section id="calculadora" className="border-t border-border bg-surface py-20 lg:py-28">
+    <section className="border-b border-border bg-surface pt-32 pb-20 lg:pt-40 lg:pb-24">
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
-        <SectionHeading title={c.title} description={c.description} />
+        <SectionHeading page title={c.title} description={c.description} />
 
         <div className="mt-12 grid overflow-hidden rounded-md border border-border bg-card lg:grid-cols-[1.3fr_1fr]">
           <div className="space-y-9 p-7 sm:p-10">
@@ -104,10 +103,12 @@ export function SavingsCalculator() {
             </div>
             <Button
               size="xl"
-              onClick={onCta}
-              className="h-auto min-h-13 w-full bg-white py-3 whitespace-normal text-slate-900 hover:bg-white/90"
+              className="h-auto min-h-13 w-full bg-white text-center py-3 whitespace-normal text-slate-900 hover:bg-white/90"
+              asChild
             >
-              {c.cta}
+              <SiteLink target="contacto" onClick={onCta}>
+                {c.cta}
+              </SiteLink>
             </Button>
           </div>
         </div>

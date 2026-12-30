@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { handleSectionClick, sectionHref } from "@/lib/navigation";
-
-const WHATSAPP_NUMBER = "351924890248";
+import { SiteLink } from "./SiteLink";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 /**
  * Contacto sempre à mão depois do hero:
@@ -21,9 +20,7 @@ export function FloatingContact() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const targets = [document.getElementById("contacto"), document.querySelector("footer")].filter(
-      (el): el is HTMLElement => el !== null,
-    );
+    const targets = document.querySelectorAll("[data-contact], footer");
     const visible = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -44,7 +41,7 @@ export function FloatingContact() {
   }, []);
 
   const show = pastHero && !contactVisible;
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.floating.whatsappMessage)}`;
+  const whatsappHref = whatsappUrl(t.floating.whatsappMessage);
 
   if (!show) return null;
 
@@ -63,14 +60,12 @@ export function FloatingContact() {
 
       {/* Telemóvel */}
       <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-border bg-background p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-        <a
-          href={sectionHref("contacto")}
-          data-section-link
-          onClick={handleSectionClick("contacto")}
+        <SiteLink
+          target="contacto"
           className="flex h-12 flex-1 items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground"
         >
           {t.nav.cta}
-        </a>
+        </SiteLink>
         <a
           href={whatsappHref}
           target="_blank"

@@ -1,17 +1,17 @@
 /**
- * Permite que outras secções (ex.: a calculadora) preencham o formulário de contacto
- * antes de levar o visitante até ele.
+ * Permite que outras páginas (ex.: a calculadora) deixem dados para o formulário
+ * de contacto, que os lê quando a página de contacto abre.
  */
 export type ContactPrefill = { problema?: string; descricao?: string };
 
-const EVENT = "nexia:contact-prefill";
+let pending: ContactPrefill | null = null;
 
 export function prefillContact(data: ContactPrefill) {
-  window.dispatchEvent(new CustomEvent<ContactPrefill>(EVENT, { detail: data }));
+  pending = data;
 }
 
-export function onContactPrefill(handler: (data: ContactPrefill) => void) {
-  const listener = (e: Event) => handler((e as CustomEvent<ContactPrefill>).detail);
-  window.addEventListener(EVENT, listener);
-  return () => window.removeEventListener(EVENT, listener);
+export function takeContactPrefill() {
+  const data = pending;
+  pending = null;
+  return data;
 }

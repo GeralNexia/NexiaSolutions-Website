@@ -43,29 +43,6 @@ export const en: Dictionary = {
       caption: "A PDF invoice and what reaches your system. Example with fictional data.",
     },
   },
-  problems: {
-    title: "Where the time goes",
-    description:
-      "Before automating anything, we look at which tasks take up your team's hours. It is usually these.",
-    items: [
-      {
-        title: "Copying data from one place to another",
-        text: "From email to Excel, from Excel to the ERP. Every step takes time and can introduce an error.",
-      },
-      {
-        title: "Reading documents one by one",
-        text: "Contracts and invoices in PDF, opened and read line by line.",
-      },
-      {
-        title: "Looking for information",
-        text: "It is in an email, a spreadsheet, a drive or a colleague's folder.",
-      },
-      {
-        title: "Doing it again because systems don't talk",
-        text: "The same customer is created two or three times, in different programs.",
-      },
-    ],
-  },
   services: {
     title: "What we do",
     consulting: {
@@ -315,6 +292,94 @@ export const en: Dictionary = {
     errorTitle: "Your request was not submitted",
     errorDesc:
       "Due to a failure, your request was not submitted. The details you entered are still in the form: please try again or contact us at geralnexia@gmail.com.",
+  },
+  pages: {
+    websites: {
+      title: "Business website design | Nexia Solutions",
+      description:
+        "We design and code your company's website: fast, ready for Google and connected to your CRM if you like.",
+    },
+    calculadora: {
+      title: "Savings calculator | Nexia Solutions",
+      description:
+        "Work out what repetitive work costs your business each year and how much automation could recover.",
+    },
+    processo: {
+      title: "How we work | Nexia Solutions",
+      description:
+        "The five stages of a project, from the free assessment to support, with timings and what you get at each one.",
+    },
+    contacto: {
+      title: "Contact | Nexia Solutions",
+      description: "Request a free assessment or talk to us by phone, email or WhatsApp.",
+    },
+  },
+  websitesPage: {
+    link: "See the websites page",
+    featuresTitle: "What is included",
+    stepsTitle: "How your site gets made",
+    steps: [
+      {
+        title: "Conversation",
+        text: "We talk about your business, your customers and what the site has to do. You get a proposal with timeline and price.",
+      },
+      {
+        title: "Design and copy",
+        text: "We work on the look and the content with you before moving on to the rest.",
+      },
+      {
+        title: "Build",
+        text: "We code the site and show you each part as it is ready.",
+      },
+      {
+        title: "Launch",
+        text: "We put the site live on your domain and check that everything works.",
+      },
+    ],
+    faqTitle: "Questions about websites",
+    faq: [
+      {
+        q: "How much does a website cost?",
+        a: "It depends on the number of pages, the languages and the connections to other systems. The first conversation is free and the proposal has a fixed price.",
+      },
+      {
+        q: "How long does it take?",
+        a: "A small site is quicker to build than a portal. The timeline is written in the proposal.",
+      },
+      {
+        q: "I already have a site. Can you redo it?",
+        a: "Yes. We look at what is worth keeping and what is better rebuilt.",
+      },
+      {
+        q: "What happens after launch?",
+        a: "If you like, we keep looking after the site for a monthly support fee.",
+      },
+    ],
+  },
+  calculatorMethod: {
+    title: "How we work it out",
+    items: [
+      {
+        title: "Hours per year",
+        text: "We multiply the people by the hours per week and by 46 weeks, to allow for holidays.",
+      },
+      {
+        title: "What can be automated",
+        text: "We count only 60% of those hours. This is our assumption, not a guarantee: some tasks allow more and others less.",
+      },
+      {
+        title: "Value in euros",
+        text: "We multiply the recovered hours by the hourly cost you entered.",
+      },
+      {
+        title: "What is left out",
+        text: "The cost of the project and support. Those figures go in the proposal, so you can compare.",
+      },
+    ],
+  },
+  closing: {
+    title: "Tell us what takes up your time.",
+    text: "The first meeting is free. By the end, you know what is worth automating and where to start.",
   },
   footer: {
     tagline: "Process automation, consulting and websites for businesses. Ponte de Lima, Portugal.",

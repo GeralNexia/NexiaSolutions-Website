@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "@tanstack/react-router";
 import { Check, Globe, Menu, Moon, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { handleSectionClick, sectionHref, useSectionLinks } from "@/lib/navigation";
+import { SiteLink } from "./SiteLink";
+import { PAGES } from "@/lib/site-map";
 import { languages, useI18n } from "@/i18n";
 import {
   DropdownMenu,
@@ -42,7 +44,9 @@ export function Navbar() {
     localStorage.setItem("nexia-theme", next ? "dark" : "light");
   };
 
-  const activeSection = useSectionLinks();
+  const { pathname } = useLocation();
+  const isCurrent = (id: (typeof linkIds)[number]) =>
+    pathname.replace(/\/+$/, "") === (id === "servicos" ? "/servicos" : PAGES[id]);
 
   const logoSrc = `${import.meta.env.BASE_URL}nexia-logo.png`;
 
@@ -54,10 +58,8 @@ export function Navbar() {
       )}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 lg:px-8">
-        <a
-          href={sectionHref()}
-          data-section-link
-          onClick={handleSectionClick(undefined)}
+        <SiteLink
+          target="home"
           className="flex items-center gap-2.5 cursor-pointer"
           aria-label="Nexia Solutions"
         >
@@ -70,23 +72,21 @@ export function Navbar() {
           <span className="text-[17px] font-semibold tracking-tight">
             Nexia <span className="text-muted-foreground font-normal">Solutions</span>
           </span>
-        </a>
+        </SiteLink>
 
         <div className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
-            <a
+            <SiteLink
               key={l.id}
-              href={sectionHref(l.id)}
-              data-section-link
-              onClick={handleSectionClick(l.id)}
-              aria-current={activeSection === l.id ? "location" : undefined}
+              target={l.id}
+              aria-current={isCurrent(l.id) ? "page" : undefined}
               className={cn(
                 "rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent/60 hover:text-foreground",
-                activeSection === l.id ? "text-foreground font-medium" : "text-muted-foreground",
+                isCurrent(l.id) ? "text-foreground font-medium" : "text-muted-foreground",
               )}
             >
               {l.label}
-            </a>
+            </SiteLink>
           ))}
         </div>
 
@@ -121,13 +121,7 @@ export function Navbar() {
             {dark ? <Sun /> : <Moon />}
           </Button>
           <Button className="hidden sm:inline-flex" asChild>
-            <a
-              href={sectionHref("contacto")}
-              data-section-link
-              onClick={handleSectionClick("contacto")}
-            >
-              {t.nav.cta}
-            </a>
+            <SiteLink target="contacto">{t.nav.cta}</SiteLink>
           </Button>
           <Button
             variant="ghost"
@@ -145,19 +139,18 @@ export function Navbar() {
         <div className="border-t border-border bg-background lg:hidden">
           <div className="flex flex-col p-4">
             {links.map((l) => (
-              <a
+              <SiteLink
                 key={l.id}
-                href={sectionHref(l.id)}
-                data-section-link
-                onClick={handleSectionClick(l.id, () => setOpen(false))}
-                aria-current={activeSection === l.id ? "location" : undefined}
+                target={l.id}
+                onClick={() => setOpen(false)}
+                aria-current={isCurrent(l.id) ? "page" : undefined}
                 className={cn(
                   "rounded-md px-3 py-2.5 text-sm hover:bg-accent/60 hover:text-foreground",
-                  activeSection === l.id ? "text-foreground font-medium" : "text-muted-foreground",
+                  isCurrent(l.id) ? "text-foreground font-medium" : "text-muted-foreground",
                 )}
               >
                 {l.label}
-              </a>
+              </SiteLink>
             ))}
           </div>
         </div>

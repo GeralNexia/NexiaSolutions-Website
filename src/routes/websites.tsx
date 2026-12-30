@@ -1,0 +1,17 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Faq } from "@/components/site/Faq";
+import { Websites } from "@/components/site/Websites";
+import { PageLayout } from "@/components/site/PageLayout";
+import { useI18n } from "@/i18n";
+
+export const Route = createFileRoute("/websites")({ component: WebsitesPage });
+
+function WebsitesPage() {
+  const { t } = useI18n();
+  return (
+    <PageLayout meta={t.pages.websites}>
+      <Websites />
+      <Faq title={t.websitesPage.faqTitle} items={t.websitesPage.faq} />
+    </PageLayout>
+  );
+}

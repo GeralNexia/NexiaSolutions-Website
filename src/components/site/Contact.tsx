@@ -1,6 +1,6 @@
 import { useI18n } from "@/i18n";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { onContactPrefill } from "@/lib/contact-prefill";
+import { takeContactPrefill } from "@/lib/contact-prefill";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { SectionHeading } from "./SectionHeading";
 
 export function Contact() {
@@ -19,29 +20,19 @@ export function Contact() {
   // Os campos dos dois passos estão sempre no formulário (só se esconde o passo inativo).
   const [step, setStep] = useState<1 | 2>(1);
 
-  // Preenchimento vindo de outras secções (ex.: calculadora de poupança).
-  useEffect(
-    () =>
-      onContactPrefill((data) => {
-        const form = formRef.current;
-        if (!form) return;
-        setStep(1);
-        for (const [name, value] of Object.entries(data)) {
-          const field = form.elements.namedItem(name);
-          if (
-            value &&
-            (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)
-          ) {
-            field.value = value;
-          }
-        }
-        window.setTimeout(
-          () => form.querySelector<HTMLInputElement>("#nome")?.focus({ preventScroll: true }),
-          700,
-        );
-      }),
-    [],
-  );
+  // Dados deixados por outra página (ex.: a calculadora de poupança).
+  useEffect(() => {
+    const data = takeContactPrefill();
+    const form = formRef.current;
+    if (!data || !form) return;
+    for (const [name, value] of Object.entries(data)) {
+      const field = form.elements.namedItem(name);
+      if (value && (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) {
+        field.value = value;
+      }
+    }
+    form.querySelector<HTMLInputElement>("#nome")?.focus({ preventScroll: true });
+  }, []);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -82,10 +73,10 @@ export function Contact() {
   };
 
   return (
-    <section id="contacto" className="border-t border-border bg-surface py-20 lg:py-28">
+    <section data-contact className="bg-surface pt-32 pb-20 lg:pt-40 lg:pb-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:px-8">
         <div>
-          <SectionHeading title={c.title} description={c.description} />
+          <SectionHeading page title={c.title} description={c.description} />
           <ul className="mt-6 list-disc space-y-1.5 pl-5 marker:text-primary">
             {c.promises.map((p) => (
               <li key={p}>{p}</li>
@@ -106,6 +97,14 @@ export function Contact() {
                 className="block w-fit underline underline-offset-4 hover:text-primary"
               >
                 geralnexia@gmail.com
+              </a>
+              <a
+                href={whatsappUrl(t.floating.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-fit underline underline-offset-4 hover:text-primary"
+              >
+                {t.floating.whatsapp}
               </a>
               <p className="text-muted-foreground">{c.location}</p>
             </address>

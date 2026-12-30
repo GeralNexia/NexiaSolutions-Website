@@ -7,9 +7,9 @@ export function Process() {
   const { t } = useI18n();
   const p = t.process;
   return (
-    <section id="processo" className="py-20 lg:py-28">
+    <section className="pt-32 pb-20 lg:pt-40 lg:pb-28">
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
-        <SectionHeading title={p.title} />
+        <SectionHeading page title={p.title} />
         <div
           aria-hidden
           className={`mt-10 hidden border-b-2 border-foreground pb-3 text-sm font-semibold md:grid ${columns}`}

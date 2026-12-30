@@ -9,12 +9,31 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as CalculadoraRouteImport } from './routes/calculadora'
+import { Route as ComoTrabalhamosRouteImport } from './routes/como-trabalhamos'
+import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as LivroDeReclamacoesRouteImport } from './routes/livro-de-reclamacoes'
 import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cookies'
 import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
 import { Route as TermosDeUtilizacaoRouteImport } from './routes/termos-de-utilizacao'
+import { Route as WebsitesRouteImport } from './routes/websites'
 import { Route as Char123SectionChar125RouteImport } from './routes/{-$section}'
 
+const CalculadoraRoute = CalculadoraRouteImport.update({
+  id: '/calculadora',
+  path: '/calculadora',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComoTrabalhamosRoute = ComoTrabalhamosRouteImport.update({
+  id: '/como-trabalhamos',
+  path: '/como-trabalhamos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LivroDeReclamacoesRoute = LivroDeReclamacoesRouteImport.update({
   id: '/livro-de-reclamacoes',
   path: '/livro-de-reclamacoes',
@@ -35,6 +54,11 @@ const TermosDeUtilizacaoRoute = TermosDeUtilizacaoRouteImport.update({
   path: '/termos-de-utilizacao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WebsitesRoute = WebsitesRouteImport.update({
+  id: '/websites',
+  path: '/websites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char123SectionChar125Route = Char123SectionChar125RouteImport.update({
   id: '/{-$section}',
   path: '/{-$section}',
@@ -42,61 +66,110 @@ const Char123SectionChar125Route = Char123SectionChar125RouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/calculadora': typeof CalculadoraRoute
+  '/como-trabalhamos': typeof ComoTrabalhamosRoute
+  '/contacto': typeof ContactoRoute
   '/livro-de-reclamacoes': typeof LivroDeReclamacoesRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/termos-de-utilizacao': typeof TermosDeUtilizacaoRoute
+  '/websites': typeof WebsitesRoute
   '/{-$section}': typeof Char123SectionChar125Route
 }
 export interface FileRoutesByTo {
+  '/calculadora': typeof CalculadoraRoute
+  '/como-trabalhamos': typeof ComoTrabalhamosRoute
+  '/contacto': typeof ContactoRoute
   '/livro-de-reclamacoes': typeof LivroDeReclamacoesRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/termos-de-utilizacao': typeof TermosDeUtilizacaoRoute
+  '/websites': typeof WebsitesRoute
   '/{-$section}': typeof Char123SectionChar125Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/calculadora': typeof CalculadoraRoute
+  '/como-trabalhamos': typeof ComoTrabalhamosRoute
+  '/contacto': typeof ContactoRoute
   '/livro-de-reclamacoes': typeof LivroDeReclamacoesRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/termos-de-utilizacao': typeof TermosDeUtilizacaoRoute
+  '/websites': typeof WebsitesRoute
   '/{-$section}': typeof Char123SectionChar125Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/calculadora'
+    | '/como-trabalhamos'
+    | '/contacto'
     | '/livro-de-reclamacoes'
     | '/politica-de-cookies'
     | '/politica-de-privacidade'
     | '/termos-de-utilizacao'
+    | '/websites'
     | '/{-$section}'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/calculadora'
+    | '/como-trabalhamos'
+    | '/contacto'
     | '/livro-de-reclamacoes'
     | '/politica-de-cookies'
     | '/politica-de-privacidade'
     | '/termos-de-utilizacao'
+    | '/websites'
     | '/{-$section}'
   id:
     | '__root__'
+    | '/calculadora'
+    | '/como-trabalhamos'
+    | '/contacto'
     | '/livro-de-reclamacoes'
     | '/politica-de-cookies'
     | '/politica-de-privacidade'
     | '/termos-de-utilizacao'
+    | '/websites'
     | '/{-$section}'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  CalculadoraRoute: typeof CalculadoraRoute
+  ComoTrabalhamosRoute: typeof ComoTrabalhamosRoute
+  ContactoRoute: typeof ContactoRoute
   LivroDeReclamacoesRoute: typeof LivroDeReclamacoesRoute
   PoliticaDeCookiesRoute: typeof PoliticaDeCookiesRoute
   PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
   TermosDeUtilizacaoRoute: typeof TermosDeUtilizacaoRoute
+  WebsitesRoute: typeof WebsitesRoute
   Char123SectionChar125Route: typeof Char123SectionChar125Route
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/calculadora': {
+      id: '/calculadora'
+      path: '/calculadora'
+      fullPath: '/calculadora'
+      preLoaderRoute: typeof CalculadoraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/como-trabalhamos': {
+      id: '/como-trabalhamos'
+      path: '/como-trabalhamos'
+      fullPath: '/como-trabalhamos'
+      preLoaderRoute: typeof ComoTrabalhamosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/livro-de-reclamacoes': {
       id: '/livro-de-reclamacoes'
       path: '/livro-de-reclamacoes'
@@ -125,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosDeUtilizacaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/websites': {
+      id: '/websites'
+      path: '/websites'
+      fullPath: '/websites'
+      preLoaderRoute: typeof WebsitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/{-$section}': {
       id: '/{-$section}'
       path: '/{-$section}'
@@ -136,10 +216,14 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  CalculadoraRoute: CalculadoraRoute,
+  ComoTrabalhamosRoute: ComoTrabalhamosRoute,
+  ContactoRoute: ContactoRoute,
   LivroDeReclamacoesRoute: LivroDeReclamacoesRoute,
   PoliticaDeCookiesRoute: PoliticaDeCookiesRoute,
   PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
   TermosDeUtilizacaoRoute: TermosDeUtilizacaoRoute,
+  WebsitesRoute: WebsitesRoute,
   Char123SectionChar125Route: Char123SectionChar125Route,
 }
 export const routeTree = rootRouteImport

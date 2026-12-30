@@ -1,81 +1,72 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { Navbar } from "@/components/site/Navbar";
-import { Hero } from "@/components/site/Hero";
-import { Problems } from "@/components/site/Problems";
-import { Services } from "@/components/site/Services";
-import { BeforeAfter } from "@/components/site/BeforeAfter";
-import { SavingsCalculator } from "@/components/site/SavingsCalculator";
-import { Websites } from "@/components/site/Websites";
-import { Process } from "@/components/site/Process";
-import { UseCases } from "@/components/site/UseCases";
-import { Faq } from "@/components/site/Faq";
-import { Contact } from "@/components/site/Contact";
-import { Footer } from "@/components/site/Footer";
-import { FloatingContact } from "@/components/site/FloatingContact";
 import { useEffect } from "react";
-import { SECTION_SLUGS, scrollToSectionOnLoad } from "@/lib/navigation";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { BeforeAfter } from "@/components/site/BeforeAfter";
+import { Closing } from "@/components/site/Closing";
+import { Hero } from "@/components/site/Hero";
+import { PageLayout } from "@/components/site/PageLayout";
+import { Services } from "@/components/site/Services";
+import { UseCases } from "@/components/site/UseCases";
 import { useI18n } from "@/i18n";
-import { pt } from "@/i18n/pt";
+import { OLD_SLUGS, PAGES, SECTIONS, type PageId, type SectionId } from "@/lib/site-map";
 
-const description = pt.meta.description;
+const sectionIds = Object.keys(SECTIONS) as SectionId[];
+const sectionFromSlug = (slug?: string) => sectionIds.find((id) => SECTIONS[id] === slug);
+
+/** Leva um endereço antigo para a página ou secção que o substituiu. */
+function redirectTo(target: SectionId | PageId | "faq") {
+  if (target === "faq") {
+    return redirect({ to: PAGES.processo, hash: "faq", search: true, replace: true });
+  }
+  if (target in PAGES) {
+    return redirect({ to: PAGES[target as PageId], search: true, replace: true });
+  }
+  return redirect({
+    to: "/{-$section}",
+    params: { section: SECTIONS[target as SectionId] },
+    search: true,
+    replace: true,
+  });
+}
 
 /**
- * Página inicial. Responde em "/" e nos endereços de cada secção
- * (ex.: /servicos, /contacto), abrindo a página já na secção pedida.
+ * Página inicial. Responde em "/" e no endereço de cada secção (ex.: /servicos),
+ * abrindo já nessa secção.
  */
 export const Route = createFileRoute("/{-$section}")({
-  beforeLoad: ({ params }) => {
-    if (params.section && !SECTION_SLUGS.includes(params.section)) throw notFound();
+  beforeLoad: ({ params, location }) => {
+    const { section } = params;
+    if (section) {
+      if (Object.hasOwn(OLD_SLUGS, section)) throw redirectTo(OLD_SLUGS[section]);
+      if (!sectionFromSlug(section)) throw notFound();
+      return;
+    }
+    // Links muito antigos, com # (ex.: /#contacto).
+    const hash = location.hash;
+    if (Object.hasOwn(OLD_SLUGS, hash)) throw redirectTo(OLD_SLUGS[hash]);
+    if (hash in PAGES || hash in SECTIONS) throw redirectTo(hash as PageId | SectionId);
   },
-  // Nota: os dados estruturados (JSON-LD) para o Google são escritos no index.html
-  // durante a build — ver src/lib/structured-data.ts e vite.config.ts.
-  head: () => ({
-    meta: [
-      { title: "Nexia Solutions | Consultoria, Automação de Processos e Websites" },
-      { name: "description", content: description },
-      {
-        property: "og:title",
-        content: "Nexia Solutions | Consultoria, Automação de Processos e Websites",
-      },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
   component: Index,
 });
 
 function Index() {
   const { t } = useI18n();
+  const { section } = Route.useParams();
 
   useEffect(() => {
-    scrollToSectionOnLoad();
-  }, []);
-
-  useEffect(() => {
-    document.title = t.meta.title;
-    document
-      .querySelector<HTMLMetaElement>('meta[name="description"]')
-      ?.setAttribute("content", t.meta.description);
-  }, [t]);
+    const id = sectionFromSlug(section);
+    if (!id) return;
+    // Espera pelo render inicial antes de fazer scroll.
+    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 60);
+    return () => window.clearTimeout(timer);
+  }, [section]);
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
-        <Hero />
-        <Problems />
-        <Services />
-        <BeforeAfter />
-        <SavingsCalculator />
-        <Websites />
-        <Process />
-        <UseCases />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-      <FloatingContact />
-    </div>
+    <PageLayout meta={t.meta}>
+      <Hero />
+      <Services />
+      <BeforeAfter />
+      <UseCases />
+      <Closing />
+    </PageLayout>
   );
 }

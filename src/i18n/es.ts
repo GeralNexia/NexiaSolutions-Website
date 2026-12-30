@@ -43,29 +43,6 @@ export const es: Dictionary = {
       caption: "Una factura en PDF y lo que llega a su sistema. Ejemplo con datos ficticios.",
     },
   },
-  problems: {
-    title: "Dónde se pierde el tiempo",
-    description:
-      "Antes de automatizar nada, vemos en qué tareas gasta las horas su equipo. Suelen ser estas.",
-    items: [
-      {
-        title: "Copiar datos de un sitio a otro",
-        text: "Del email a Excel, de Excel al ERP. Cada paso lleva tiempo y puede introducir un error.",
-      },
-      {
-        title: "Leer documentos uno a uno",
-        text: "Contratos y facturas en PDF, abiertos y leídos línea a línea.",
-      },
-      {
-        title: "Buscar información",
-        text: "Está en un email, en una hoja de Excel, en una unidad o en la carpeta de un compañero.",
-      },
-      {
-        title: "Repetir porque los sistemas no se comunican",
-        text: "El mismo cliente se crea dos o tres veces, en programas distintos.",
-      },
-    ],
-  },
   services: {
     title: "Qué hacemos",
     consulting: {
@@ -319,6 +296,95 @@ export const es: Dictionary = {
     errorTitle: "Su solicitud no se ha enviado",
     errorDesc:
       "Debido a un fallo, su solicitud no se ha enviado. Los datos que ha introducido siguen en el formulario: inténtelo de nuevo o contáctenos en geralnexia@gmail.com.",
+  },
+  pages: {
+    websites: {
+      title: "Creación de webs para empresas | Nexia Solutions",
+      description:
+        "Diseñamos y programamos la web de su empresa: rápida, preparada para Google y conectada a su CRM, si quiere.",
+    },
+    calculadora: {
+      title: "Calculadora de ahorro | Nexia Solutions",
+      description:
+        "Calcule cuánto cuesta al año el trabajo repetitivo en su empresa y cuánto puede recuperar con la automatización.",
+    },
+    processo: {
+      title: "Cómo trabajamos | Nexia Solutions",
+      description:
+        "Las cinco etapas de un proyecto, del diagnóstico gratuito al soporte, con plazos y lo que recibe en cada una.",
+    },
+    contacto: {
+      title: "Contacto | Nexia Solutions",
+      description:
+        "Solicite un diagnóstico gratuito o hable con nosotros por teléfono, email o WhatsApp.",
+    },
+  },
+  websitesPage: {
+    link: "Ver la página de webs",
+    featuresTitle: "Qué incluye",
+    stepsTitle: "Cómo se hace su web",
+    steps: [
+      {
+        title: "Conversación",
+        text: "Hablamos de la empresa, de los clientes y de lo que la web tiene que hacer. Recibe una propuesta con plazo y precio.",
+      },
+      {
+        title: "Diseño y textos",
+        text: "Trabajamos el aspecto y el contenido con usted antes de pasar al resto.",
+      },
+      {
+        title: "Construcción",
+        text: "Programamos la web y le enseñamos lo que va quedando listo.",
+      },
+      {
+        title: "Publicación",
+        text: "Publicamos la web en su dominio y comprobamos que todo funciona.",
+      },
+    ],
+    faqTitle: "Preguntas sobre webs",
+    faq: [
+      {
+        q: "¿Cuánto cuesta una web?",
+        a: "Depende del número de páginas, de los idiomas y de las conexiones con otros sistemas. La primera conversación es gratuita y la propuesta lleva el precio cerrado.",
+      },
+      {
+        q: "¿Cuánto tiempo lleva?",
+        a: "Una web pequeña se hace más rápido que un portal. El plazo queda escrito en la propuesta.",
+      },
+      {
+        q: "Ya tengo una web. ¿Pueden renovarla?",
+        a: "Sí. Vemos qué merece la pena aprovechar y qué es mejor rehacer.",
+      },
+      {
+        q: "¿Y después de publicarla?",
+        a: "Si quiere, seguimos cuidando la web con una cuota mensual de soporte.",
+      },
+    ],
+  },
+  calculatorMethod: {
+    title: "Cómo hacemos la cuenta",
+    items: [
+      {
+        title: "Horas al año",
+        text: "Multiplicamos las personas por las horas semanales y por 46 semanas, para descontar vacaciones y festivos.",
+      },
+      {
+        title: "Lo que se puede automatizar",
+        text: "Contamos solo el 60 % de esas horas. Es un supuesto nuestro, no una garantía: hay tareas que dan más y otras que dan menos.",
+      },
+      {
+        title: "Valor en euros",
+        text: "Multiplicamos las horas recuperadas por el coste por hora que ha indicado.",
+      },
+      {
+        title: "Lo que queda fuera",
+        text: "El coste del proyecto y del soporte. Esos importes van en la propuesta, para que pueda comparar.",
+      },
+    ],
+  },
+  closing: {
+    title: "Díganos qué le quita tiempo.",
+    text: "La primera reunión es gratuita. Al final, sabe qué merece la pena automatizar y por dónde empezar.",
   },
   footer: {
     tagline:

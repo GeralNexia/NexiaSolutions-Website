@@ -2,12 +2,12 @@ import { useI18n } from "@/i18n";
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, MessageCircle, Mail, Phone } from "lucide-react";
 import { company, legalPages, LIVRO_RECLAMACOES_URL } from "@/lib/company";
-import { handleSectionClick, sectionHref } from "@/lib/navigation";
+import { SiteLink } from "./SiteLink";
 
 const groupIds = [
   ["servicos", "servicos", "websites"],
   ["processo", "casos", "faq"],
-];
+] as const;
 
 const socials = [
   {
@@ -46,12 +46,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <a
-              href={sectionHref()}
-              data-section-link
-              onClick={handleSectionClick(undefined)}
-              className="flex w-fit items-center gap-2.5 cursor-pointer"
-            >
+            <SiteLink target="home" className="flex w-fit items-center gap-2.5 cursor-pointer">
               <img
                 src={logoSrc}
                 alt="Nexia Solutions"
@@ -59,7 +54,7 @@ export function Footer() {
                 loading="lazy"
               />
               <span className="text-[17px] font-semibold tracking-tight">Nexia Solutions</span>
-            </a>
+            </SiteLink>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               {t.footer.tagline}
             </p>
@@ -101,14 +96,12 @@ export function Footer() {
               <ul className="mt-4 space-y-3">
                 {g.links.map((l) => (
                   <li key={l.label}>
-                    <a
-                      href={sectionHref(l.id)}
-                      data-section-link
-                      onClick={handleSectionClick(l.id)}
+                    <SiteLink
+                      target={l.id}
                       className="text-sm text-muted-foreground transition-colors hover:text-primary"
                     >
                       {l.label}
-                    </a>
+                    </SiteLink>
                   </li>
                 ))}
               </ul>
