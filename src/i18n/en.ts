@@ -4,82 +4,129 @@ export const en: Dictionary = {
   meta: {
     title: "Nexia Solutions | Consulting, Process Automation and Websites",
     description:
-      "Process consulting, AI automation and websites for businesses. We connect the systems you already use and put an end to repetitive work.",
+      "Process consulting and improvement, AI-powered automation and outstanding websites for businesses that want to work better and grow.",
   },
   nav: {
     links: {
       servicos: "Services",
-      processo: "How we work",
+      processo: "How We Work",
+      setores: "Industries",
       calculadora: "Calculator",
       websites: "Websites",
       faq: "FAQ",
       contacto: "Contact",
     },
-    cta: "Free assessment",
+    cta: "Free Assessment",
     toggleTheme: "Toggle dark mode",
     openMenu: "Open menu",
     language: "Language",
   },
   hero: {
-    title: "We take repetitive work off your team's hands.",
+    badge: "Automation and AI for businesses",
+    title1: "We automate processes.",
+    title2: "We empower businesses.",
     subtitle:
-      "Invoices copied into Excel, PDFs read line by line, emails forwarded by hand. We connect the systems you already use so that it gets done on its own. We also build websites.",
-    cta: "Get a free assessment",
+      "We analyse how your business works, automate what is repetitive and build websites worthy of your brand. Less time wasted, more results.",
+    cta: "Get a Free Assessment",
     ctaSecondary: "Calculate my savings",
-    example: {
-      invoice: "Invoice",
-      supplier: "Example Stationery Ltd.",
-      date: "Date",
-      due: "Due date",
-      item1: "A4 paper",
-      item2: "Black toner",
-      net: "Net",
-      vat: "VAT 23%",
-      total: "Total",
-      extracted: "Extracted data",
-      fieldSupplier: "Supplier",
-      fieldNumber: "No.",
-      posted: "Posted to the ERP",
-      caption: "A PDF invoice and what reaches your system. Example with fictional data.",
-    },
+    pillars: [
+      {
+        label: "Consulting",
+        detail: "We analyse and improve processes",
+      },
+      {
+        label: "Automation & AI",
+        detail: "We eliminate repetitive tasks",
+      },
+      {
+        label: "Websites",
+        detail: "Sites that convert visitors",
+      },
+    ],
+    areasLabel: "Specialists in",
+    areas: ["Process automation", "Financial processes", "Smart logistics", "Artificial Intelligence", "Benchmark websites"],
+    pipelineTitle: "Nexia Solutions · Automation Pipeline",
+    steps: [
+      { label: "PDF", detail: "Document received" },
+      { label: "AI", detail: "Smart reading" },
+      { label: "Data Extraction", detail: "Structured fields" },
+      { label: "Dashboard", detail: "Real-time view" },
+      { label: "Automation", detail: "Workflow triggered" },
+      { label: "Result", detail: "Time saved" },
+    ],
+  },
+  problems: {
+    eyebrow: "The Problem",
+    title: "What holds your operation back every day",
+    description: "Before automating, we pinpoint exactly where time and money are slipping away.",
+    items: [
+      { title: "Wasted hours", text: "Teams stuck on low-value repetitive tasks." },
+      { title: "Manual processes", text: "Workflows that rely on copy-paste and human memory." },
+      { title: "Human error", text: "Data entry mistakes with a real cost." },
+      { title: "Scattered information", text: "Data spread across emails, Excel, drives and shared folders." },
+      { title: "Lack of integration", text: "Systems that don't talk to each other." },
+      { title: "PDFs reviewed by hand", text: "Contracts and invoices read line by line." },
+    ],
+    cta: "We solve these problems.",
   },
   services: {
-    title: "What we do",
+    eyebrow: "Services",
+    title: "Three fronts, one goal: a business that runs better",
+    description: "We start by understanding your business, automate what makes sense and give you a digital presence that matches it.",
+    focus: "Our focus",
     consulting: {
-      title: "Process consulting",
-      text: "Before touching any technology, we look at how your team works and tell you what is worth changing.",
+      tag: "01 · Consulting",
+      title: "Process consulting and improvement",
+      text: "Before touching technology, we look at how your team works. We map, measure and propose concrete improvements.",
       items: [
-        "Map of your current processes",
-        "Tasks that add nothing",
-        "List of improvements by priority",
-        "Indicators to measure the result",
+        "Process mapping",
+        "Waste identification",
+        "Prioritised improvement plan",
+        "Performance indicators",
       ],
     },
     automation: {
-      title: "Automation and AI",
-      text: "We connect your programs and use AI to read documents. This is our main focus.",
-      items: [
-        "Emails, alerts, approvals and reports",
-        "Reading invoices, contracts and PDFs",
-        "Connecting ERP, CRM, Excel and Outlook",
-        "Internal assistants and document sorting",
+      tag: "02 · Automation & AI",
+      ai: "AI",
+      title: "Process automation with Artificial Intelligence",
+      text: "We connect systems, read documents and trigger automatic workflows, so your team can focus on what really creates value.",
+      capabilities: [
+        {
+          title: "Automated workflows",
+          text: "Emails, alerts, approvals and reports with no manual work.",
+        },
+        {
+          title: "AI applied to your business",
+          text: "Classification, internal assistants and predictive analysis.",
+        },
+        {
+          title: "Intelligent document reading",
+          text: "Invoices, contracts and PDFs turned into data.",
+        },
+        {
+          title: "Systems integration",
+          text: "ERP, CRM, Excel, Outlook and APIs talking to each other.",
+        },
       ],
     },
     web: {
-      title: "Websites and software",
-      text: "Custom websites and applications, which can be connected to your automations.",
+      tag: "03 · Websites & Software",
+      title: "Outstanding websites and custom software",
+      text: "Fast, beautiful sites built to convert, connected to your automations so every lead goes straight into your process.",
       items: [
-        "Business websites",
-        "Multilingual websites",
-        "Customer portals",
-        "Internal applications",
+        "Custom design",
+        "Optimised for Google and mobile",
+        "Multilingual",
+        "Portals and web apps",
       ],
+      browser: "your-business.com",
     },
   },
   beforeAfter: {
-    title: "One invoice, before and after",
-    description: "What happens to a supplier invoice that arrives by email.",
-    manualLabel: "Today, by hand",
+    eyebrow: "Before and after",
+    title: "The same process. A fraction of the time.",
+    description: "See what happens to a supplier invoice arriving by email, today and with a Nexia automation.",
+    manualLabel: "Today (manual)",
     autoLabel: "With Nexia",
     manualSteps: [
       "Open the email and download the PDF",
@@ -91,18 +138,19 @@ export const en: Dictionary = {
     ],
     autoSteps: [
       "The invoice arrives by email",
-      "AI reads it, checks it and posts it to the ERP",
-      "The file is archived and accounting is notified",
+      "AI reads, validates and posts it to the ERP",
+      "Filing and notification done automatically",
       "Your team only reviews exceptions",
     ],
-    metricLabels: ["Time per invoice", "Errors", "If volume doubles"],
-    manualMetrics: ["About 15 minutes", "Typing mistakes", "Twice the hours"],
-    autoMetrics: ["Seconds", "Automatic validation", "Just more exceptions to review"],
-    note: "Illustrative example of a typical process. Actual figures depend on each business.",
+    metricLabels: ["Time per invoice", "Errors", "Volume"],
+    manualMetrics: ["~15 minutes", "Typing mistakes", "More invoices, more people"],
+    autoMetrics: ["Seconds", "Automatic validation", "Scales without hiring"],
+    note: "Illustrative example based on a typical process. Actual figures depend on each business.",
   },
   calculator: {
+    eyebrow: "Savings calculator",
     title: "How much is repetitive work costing you?",
-    description: "Adjust the values to get an estimate.",
+    description: "Adjust the values and get a quick estimate of what automation could give back to your business.",
     people: "People involved",
     hours: "Hours per week on repetitive tasks (per person)",
     cost: "Hourly cost per person",
@@ -111,117 +159,103 @@ export const en: Dictionary = {
     savedMoney: "Estimated savings",
     savedHours: "Hours recovered",
     savedDays: "Working days freed up",
-    assumption:
-      "Estimate assuming 60% of repetitive work can be automated, over 46 working weeks per year.",
-    cta: "Request an assessment with these values",
+    assumption: "Estimate assuming 60% of repetitive work can be automated, over 46 working weeks per year.",
+    cta: "I want these savings: get an assessment",
     prefillProblem: "Automate repetitive tasks",
-    prefill:
-      "Calculator estimate: {people} person(s) × {hours} h/week on repetitive tasks, at €{cost}/hour. Estimated savings: {money} per year ({savedHours} hours).",
+    prefill: "Calculator estimate: {people} person(s) × {hours} h/week on repetitive tasks, at €{cost}/hour. Estimated savings: {money} per year ({savedHours} hours).",
   },
   websites: {
-    title: "We build your website",
+    eyebrow: "Websites",
+    title: "Websites that impress and work for you",
     description:
-      "We design and code the site, work on the copy with your help and get it ready for Google. If you like, every enquiry goes straight into your CRM.",
+      "A website shouldn't be a static business card. We build fast, beautiful sites that turn visits into leads and send every request straight into your processes.",
     features: [
-      {
-        title: "Designed for your business",
-        text: "We start from your brand and what your customers look for.",
-      },
-      {
-        title: "Loads quickly",
-        text: "Even on a weak mobile connection.",
-      },
-      {
-        title: "Ready for Google",
-        text: "Structure, copy and data handled from the start.",
-      },
-      {
-        title: "Made for phones",
-        text: "That is where most people will open it.",
-      },
-      {
-        title: "In several languages",
-        text: "This one, for example, is in four.",
-      },
-      {
-        title: "Connected to the rest",
-        text: "Enquiries can go into your CRM and trigger an alert.",
-      },
+      { title: "Custom design", text: "No generic templates: a site with your brand's identity." },
+      { title: "Fast and light", text: "Optimised to load quickly, even on mobile data." },
+      { title: "Found on Google", text: "Structure, copy and data ready for SEO from day one." },
+      { title: "Perfect on mobile", text: "Designed first for the screen your customers use." },
+      { title: "Multilingual", text: "Reach customers in other markets, in their language." },
+      { title: "Connected to automations", text: "Every lead goes into your CRM, triggers alerts and gets an automatic reply." },
     ],
-    showcaseNote: "We designed and built this website.",
-    cta: "Talk about my website",
+    showcaseNote: "You're looking at an example: this website was designed and built by Nexia Solutions.",
+    mockUrl: "your-business.com",
+    mockTitle: "Your brand, front and centre",
+    mockCta: "Get a quote",
+    notifications: ["New quote request", "Contact added to CRM", "Automatic reply sent"],
+    cta: "I want a site like this",
     prefillProblem: "New website or website redesign",
   },
   process: {
-    title: "How we work",
+    eyebrow: "How We Work",
+    title: "A clear path, from first contact to ongoing support",
     step: "Step",
-    duration: "Time",
-    youGet: "What you get",
+    youGet: "You get",
     items: [
-      {
-        title: "Assessment",
-        text: "A conversation about your processes, to see what makes sense to automate.",
-        duration: "Free, 1 meeting",
-        deliverable: "Report with opportunities, by priority",
-      },
-      {
-        title: "Requirements",
-        text: "We define what the project covers, the systems to connect and the goals.",
-        duration: "1 to 2 weeks",
-        deliverable: "Proposal with fixed scope, timeline and price",
-      },
-      {
-        title: "Development",
-        text: "We build the solution and show you each part as it is ready.",
-        duration: "1 week to 3 months",
-        deliverable: "Regular demos",
-      },
-      {
-        title: "Implementation",
-        text: "We get everything running, migrate the data and train your team.",
-        duration: "1 to 2 weeks",
-        deliverable: "Solution in use and team trained",
-      },
-      {
-        title: "Support",
-        text: "We watch the workflows, fix what fails and improve what needs it.",
-        duration: "Ongoing",
-        deliverable: "Monitoring, fixes and improvements",
-      },
+      { title: "Assessment", text: "We analyse your processes and identify automation opportunities.", duration: "Free · 1 meeting", deliverable: "Report with prioritised opportunities" },
+      { title: "Requirements gathering", text: "We define scope, integrations, data and measurable goals.", duration: "1 to 2 weeks", deliverable: "Proposal with fixed scope, timeline and price" },
+      { title: "Development", text: "We build a tailored solution, with iterative and visible deliveries.", duration: "1 week to 3 months", deliverable: "Regular demos of what is being built" },
+      { title: "Implementation", text: "We go live, train your team and migrate your data.", duration: "1 to 2 weeks", deliverable: "Solution live and team trained" },
+      { title: "Support", text: "Ongoing follow-up, improvements and workflow monitoring.", duration: "Ongoing", deliverable: "Monitoring, fixes and improvements" },
+    ],
+  },
+  whyUs: {
+    eyebrow: "Why Nexia",
+    title: "Why choose Nexia Solutions",
+    description: "We don't just sell software. We transform businesses through technology.",
+    reasons: [
+      "Custom development",
+      "Artificial Intelligence",
+      "Security",
+      "Scalability",
+      "Integration with existing systems",
+      "Technical support",
+      "Code built to grow",
+      "End-to-end automation",
+    ],
+  },
+  stats: {
+    eyebrow: "Potential",
+    title: "What automation can change in your business",
+    upTo: "up to",
+    note: "Reference averages of what is possible in automation projects. Your business's real potential is assessed in the free assessment.",
+    labels: [
+      "Fewer repetitive tasks",
+      "Faster processes",
+      "Lower operating costs",
+      "Automated processes",
+    ],
+  },
+  sectors: {
+    eyebrow: "Industries",
+    title: "We work with those who handle lots of information",
+    items: [
+      "Law firms",
+      "Solicitors",
+      "Accounting firms",
+      "Consultancies",
+      "SMEs",
+      "Manufacturing",
+      "Healthcare",
+      "Human Resources",
+      "Finance",
     ],
   },
   useCases: {
-    title: "What we can automate",
+    eyebrow: "Use Cases",
+    title: "Real examples of what we automate",
     items: [
-      {
-        title: "Reading PDFs in bulk",
-        text: "With validation and a record of what was read.",
-      },
-      {
-        title: "Sorting documents",
-        text: "Every file in the right folder, with tags.",
-      },
-      {
-        title: "Regular reports",
-        text: "Generated and sent on the agreed date.",
-      },
-      {
-        title: "Emails",
-        text: "Sorting, replies and forwarding.",
-      },
-      {
-        title: "Spreadsheets",
-        text: "The ones updated by hand every week.",
-      },
-      {
-        title: "Invoicing",
-        text: "Issuing, checking and reconciliation.",
-      },
+      { title: "Automatic reading of thousands of PDFs", text: "Batch processing with validation and full history." },
+      { title: "Automatic document classification", text: "Every file in the right place, with tags and metadata." },
+      { title: "Information extraction", text: "Names, dates, amounts and clauses turned into data." },
+      { title: "Automatic report generation", text: "Recurring reports generated and sent without intervention." },
+      { title: "Email automation", text: "Automatic triage, replies and forwarding." },
+      { title: "Excel automation", text: "No more spreadsheets updated by hand every week." },
+      { title: "ERP integration", text: "Two-way sync with your management system." },
+      { title: "Invoicing automation", text: "Automatic issuing, checking and reconciliation." },
     ],
-    sectors:
-      "It makes the biggest difference where there are many documents: law firms, solicitors, accounting firms, consultancies, clinics, manufacturers, and finance or HR departments.",
   },
   faq: {
+    eyebrow: "FAQ",
     title: "Frequently asked questions",
     items: [
       {
@@ -251,6 +285,7 @@ export const en: Dictionary = {
     ],
   },
   contact: {
+    eyebrow: "Contact",
     stepOf: "Step {n} of 2",
     step1Title: "The essentials",
     step2Title: "Optional details",
@@ -258,11 +293,7 @@ export const en: Dictionary = {
     next: "Continue",
     back: "Back",
     needLabel: "What do you need?",
-    promises: [
-      "Free, no-obligation assessment",
-      "Reply in less than 24 hours",
-      "Data handled under GDPR",
-    ],
+    promises: ["Free, no-obligation assessment", "Reply in less than 24 hours", "Data handled under GDPR"],
     title: "Request your free assessment",
     description: "Tell us the problem you want to solve. We'll reply with a concrete proposal.",
     talkTitle: "Talk to us",
@@ -278,115 +309,112 @@ export const en: Dictionary = {
       problema: { label: "Problem you want to solve", placeholder: "E.g.: Manual invoice reading" },
       descricao: {
         label: "Describe the problem",
-        placeholder:
-          "Which processes are manual today? Which systems do you use? What is the monthly volume?",
+        placeholder: "Which processes are manual today? Which systems do you use? What is the monthly volume?",
       },
     },
-    submit: "Request free assessment",
+    submit: "Request Free Assessment",
     submitting: "Sending...",
-    privacyNote:
-      "Your data is handled confidentially, in compliance with the GDPR. Learn more in our",
+    privacyNote: "Your data is handled confidentially, in compliance with the GDPR. Learn more in our",
     privacyLink: "Privacy Policy",
-    successTitle: "Request sent",
+    successTitle: "Request sent successfully!",
     successDesc: "Our team will get back to you within 24 hours.",
     errorTitle: "Your request was not submitted",
-    errorDesc:
-      "Due to a failure, your request was not submitted. The details you entered are still in the form: please try again or contact us at geralnexia@gmail.com.",
+    errorDesc: "Due to a failure, your request was not submitted. The details you entered are still in the form: please try again or contact us at geralnexia@gmail.com.",
   },
   pages: {
-    websites: {
-      title: "Business website design | Nexia Solutions",
-      description:
-        "We design and code your company's website: fast, ready for Google and connected to your CRM if you like.",
-    },
-    calculadora: {
-      title: "Savings calculator | Nexia Solutions",
-      description:
-        "Work out what repetitive work costs your business each year and how much automation could recover.",
-    },
-    processo: {
-      title: "How we work | Nexia Solutions",
-      description:
-        "The five stages of a project, from the free assessment to support, with timings and what you get at each one.",
-    },
-    contacto: {
-      title: "Contact | Nexia Solutions",
-      description: "Request a free assessment or talk to us by phone, email or WhatsApp.",
-    },
+  websites: {
+    title: "Business website design | Nexia Solutions",
+    description: "We design and code your company's website: fast, ready for Google and connected to your CRM if you like."
   },
+  calculadora: {
+    title: "Savings calculator | Nexia Solutions",
+    description: "Work out what repetitive work costs your business each year and how much automation could recover."
+  },
+  processo: {
+    title: "How we work | Nexia Solutions",
+    description: "The five stages of a project, from the free assessment to support, with timings and what you get at each one."
+  },
+  contacto: {
+    title: "Contact | Nexia Solutions",
+    description: "Request a free assessment or talk to us by phone, email or WhatsApp."
+  }
+},
   websitesPage: {
-    link: "See the websites page",
-    featuresTitle: "What is included",
-    stepsTitle: "How your site gets made",
-    steps: [
-      {
-        title: "Conversation",
-        text: "We talk about your business, your customers and what the site has to do. You get a proposal with timeline and price.",
-      },
-      {
-        title: "Design and copy",
-        text: "We work on the look and the content with you before moving on to the rest.",
-      },
-      {
-        title: "Build",
-        text: "We code the site and show you each part as it is ready.",
-      },
-      {
-        title: "Launch",
-        text: "We put the site live on your domain and check that everything works.",
-      },
-    ],
-    faqTitle: "Questions about websites",
-    faq: [
-      {
-        q: "How much does a website cost?",
-        a: "It depends on the number of pages, the languages and the connections to other systems. The first conversation is free and the proposal has a fixed price.",
-      },
-      {
-        q: "How long does it take?",
-        a: "A small site is quicker to build than a portal. The timeline is written in the proposal.",
-      },
-      {
-        q: "I already have a site. Can you redo it?",
-        a: "Yes. We look at what is worth keeping and what is better rebuilt.",
-      },
-      {
-        q: "What happens after launch?",
-        a: "If you like, we keep looking after the site for a monthly support fee.",
-      },
-    ],
-  },
+  link: "See the websites page",
+  featuresTitle: "What is included",
+  stepsTitle: "How your site gets made",
+  steps: [
+    {
+      title: "Conversation",
+      text: "We talk about your business, your customers and what the site has to do. You get a proposal with timeline and price."
+    },
+    {
+      title: "Design and copy",
+      text: "We work on the look and the content with you before moving on to the rest."
+    },
+    {
+      title: "Build",
+      text: "We code the site and show you each part as it is ready."
+    },
+    {
+      title: "Launch",
+      text: "We put the site live on your domain and check that everything works."
+    }
+  ],
+  faqTitle: "Questions about websites",
+  faq: [
+    {
+      q: "How much does a website cost?",
+      a: "It depends on the number of pages, the languages and the connections to other systems. The first conversation is free and the proposal has a fixed price."
+    },
+    {
+      q: "How long does it take?",
+      a: "A small site is quicker to build than a portal. The timeline is written in the proposal."
+    },
+    {
+      q: "I already have a site. Can you redo it?",
+      a: "Yes. We look at what is worth keeping and what is better rebuilt."
+    },
+    {
+      q: "What happens after launch?",
+      a: "If you like, we keep looking after the site for a monthly support fee."
+    }
+  ]
+},
   calculatorMethod: {
-    title: "How we work it out",
-    items: [
-      {
-        title: "Hours per year",
-        text: "We multiply the people by the hours per week and by 46 weeks, to allow for holidays.",
-      },
-      {
-        title: "What can be automated",
-        text: "We count only 60% of those hours. This is our assumption, not a guarantee: some tasks allow more and others less.",
-      },
-      {
-        title: "Value in euros",
-        text: "We multiply the recovered hours by the hourly cost you entered.",
-      },
-      {
-        title: "What is left out",
-        text: "The cost of the project and support. Those figures go in the proposal, so you can compare.",
-      },
-    ],
-  },
-  closing: {
-    title: "Tell us what takes up your time.",
-    text: "The first meeting is free. By the end, you know what is worth automating and where to start.",
-  },
+  title: "How we work it out",
+  items: [
+    {
+      title: "Hours per year",
+      text: "We multiply the people by the hours per week and by 46 weeks, to allow for holidays."
+    },
+    {
+      title: "What can be automated",
+      text: "We count only 60% of those hours. This is our assumption, not a guarantee: some tasks allow more and others less."
+    },
+    {
+      title: "Value in euros",
+      text: "We multiply the recovered hours by the hourly cost you entered."
+    },
+    {
+      title: "What is left out",
+      text: "The cost of the project and support. Those figures go in the proposal, so you can compare."
+    }
+  ]
+},
   footer: {
-    tagline: "Process automation, consulting and websites for businesses. Ponte de Lima, Portugal.",
+    tagline:
+      "We transform businesses through technology: automation, Artificial Intelligence and custom-built software.",
     servicesTitle: "Services",
-    services: ["Process consulting", "Automation and AI", "Websites"],
+    services: [
+      "Process Consulting",
+      "Business Automation",
+      "Artificial Intelligence",
+      "Systems Integration",
+      "Websites and Software",
+    ],
     companyTitle: "Company",
-    company: ["How we work", "What we can automate", "FAQ"],
+    company: ["How We Work", "Industries", "Use Cases", "FAQ"],
     legalTitle: "Legal",
     complaintsBook: "Electronic Complaints Book",
     nif: "Tax ID (NIF)",
@@ -414,8 +442,14 @@ export const en: Dictionary = {
       phone: "Phone",
       phoneNote: "(call to a Portuguese mobile network)",
     },
-    ptOnlyNotice:
-      "This is a translation provided for your convenience. In the event of any discrepancy, the Portuguese version prevails.",
+    ptOnlyNotice: "This is a translation provided for your convenience. In the event of any discrepancy, the Portuguese version prevails.",
+  },
+  intro: {
+    boot: "Connecting systems",
+    tagline: "Technology that transforms operations",
+    lines: ["Process automation", "Frictionless finance", "Smart logistics", "Benchmark websites"],
+    skip: "Skip intro",
+    ready: "Ready",
   },
   floating: {
     whatsapp: "Chat on WhatsApp",
@@ -430,8 +464,8 @@ export const en: Dictionary = {
   },
   notFound: {
     pageTitle: "Page not found",
-    title: "Page not found",
-    text: "The address may be wrong or the page may no longer exist.",
+    title: "This page wasn't automated… because it doesn't exist.",
+    text: "The page you're looking for may have been moved or removed, or the address may be incorrect. But we can help you find the right way.",
     home: "Back to home",
     cta: "Get a free assessment",
     maybe: "Maybe you're looking for",

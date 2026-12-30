@@ -13,8 +13,10 @@ export const PAGES = {
 
 /** Secções da página inicial: id no HTML -> endereço (ex.: /servicos). */
 export const SECTIONS = {
+  problemas: "problemas",
   servicos: "servicos",
   "antes-depois": "antes-e-depois",
+  setores: "setores",
   casos: "casos-de-utilizacao",
 } as const;
 
@@ -23,9 +25,7 @@ export type SectionId = keyof typeof SECTIONS;
 
 /** Endereços que já não existem: continuam a abrir, no sítio que os substituiu. */
 export const OLD_SLUGS: Record<string, SectionId | PageId | "faq"> = {
-  problemas: "servicos",
-  "porque-nexia": "servicos",
-  setores: "casos",
+  "porque-nexia": "processo",
   resultados: "calculadora",
   faq: "faq",
 };

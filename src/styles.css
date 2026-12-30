@@ -1,13 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/schibsted-grotesk";
 
 @source "../src";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -23,6 +22,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
   --color-secondary: var(--secondary);
@@ -38,7 +38,6 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
   --color-surface: var(--surface);
-  --color-ink: var(--ink);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -55,7 +54,7 @@
 }
 
 :root {
-  --radius: 0.375rem;
+  --radius: 0.875rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.208 0.042 265.755);
   --surface: oklch(0.985 0.004 247.9);
@@ -65,6 +64,7 @@
   --popover-foreground: oklch(0.208 0.042 265.755);
   --primary: oklch(0.546 0.245 262.881);
   --primary-foreground: oklch(0.995 0.002 247.858);
+  --primary-glow: oklch(0.712 0.143 254.624);
   --navy: oklch(0.208 0.042 265.755);
   --navy-foreground: oklch(0.985 0.003 247.858);
   --secondary: oklch(0.968 0.007 247.896);
@@ -92,8 +92,17 @@
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
 
-  /* Painéis escuros (websites, resultado da calculadora), iguais nos dois modos. */
-  --ink: oklch(0.235 0.05 262);
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-navy: linear-gradient(160deg, oklch(0.208 0.042 265.755), oklch(0.28 0.09 264));
+  --gradient-hero: radial-gradient(
+    60% 60% at 70% 20%,
+    color-mix(in oklab, var(--primary-glow) 24%, transparent),
+    transparent 70%
+  );
+  --shadow-elegant: 0 24px 60px -24px color-mix(in oklab, var(--primary) 38%, transparent);
+  --shadow-soft: 0 1px 2px oklch(0.208 0.042 265.755 / 6%), 0 12px 32px -20px oklch(0.208 0.042 265.755 / 25%);
+  --glass: color-mix(in oklab, var(--background) 72%, transparent);
+  --transition-smooth: 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
@@ -106,6 +115,7 @@
   --popover-foreground: oklch(0.984 0.003 247.858);
   --primary: oklch(0.62 0.21 262.9);
   --primary-foreground: oklch(0.145 0.03 265);
+  --primary-glow: oklch(0.75 0.13 254.6);
   --navy: oklch(0.985 0.003 247.858);
   --navy-foreground: oklch(0.18 0.035 265);
   --secondary: oklch(0.279 0.041 260.031);
@@ -127,22 +137,15 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
-  --ink: oklch(0.25 0.055 262);
+
+  --gradient-navy: linear-gradient(160deg, oklch(0.22 0.045 265.7), oklch(0.3 0.08 264));
+  --glass: color-mix(in oklab, var(--background) 65%, transparent);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 40%), 0 16px 40px -24px oklch(0 0 0 / 60%);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 
   body {
@@ -154,6 +157,56 @@
 
   ::selection {
     background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+}
+
+@utility glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--border) 90%, transparent);
+}
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility gradient-hero {
+  background-image: var(--gradient-hero);
+}
+
+@utility gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(60% 60% at 50% 30%, black, transparent 100%);
+}
+
+@utility card-hover {
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-smooth);
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-elegant);
+    border-color: color-mix(in oklab, var(--primary) 40%, transparent);
   }
 }
 
@@ -239,3 +292,58 @@ section[id] {
   scroll-margin-top: 4rem;
 }
 
+/* ---------- Intro de entrada ---------- */
+/* Rede de segurança: se o JavaScript não arrancar, a intro desaparece sozinha. */
+.site-intro {
+  animation: intro-failsafe 0.6s ease 9s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+.intro-glow {
+  background: radial-gradient(circle, rgb(59 108 255 / 0.35), rgb(59 108 255 / 0.08) 45%, transparent 70%);
+  filter: blur(10px);
+  animation: intro-breathe 3.2s ease-in-out infinite;
+}
+@keyframes intro-breathe {
+  0%, 100% { scale: 0.92; opacity: 0.8; }
+  50% { scale: 1.06; opacity: 1; }
+}
+.intro-scan {
+  top: 0;
+  background: linear-gradient(90deg, transparent, rgb(143 208 255 / 0.55), transparent);
+  box-shadow: 0 0 24px 2px rgb(143 208 255 / 0.35);
+  animation: intro-scan 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s infinite;
+}
+@keyframes intro-scan {
+  from { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  to { transform: translateY(100vh); opacity: 0; }
+}
+.intro-letter {
+  background: linear-gradient(180deg, #ffffff 30%, #9fbfff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Hero ---------- */
+@utility hero-spotlight {
+  background: radial-gradient(
+    600px circle at var(--mx, 70%) var(--my, 30%),
+    color-mix(in oklab, var(--primary-glow) 18%, transparent),
+    transparent 60%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-glow,
+  .intro-scan {
+    animation: none;
+  }
+}

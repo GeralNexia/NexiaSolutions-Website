@@ -1,125 +1,170 @@
-import { useState } from "react";
-import { SectionHeading } from "./SectionHeading";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { Clock, Hand, Sparkles, Zap } from "lucide-react";
+import { Reveal, SectionHeading } from "./Reveal";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 type Mode = "manual" | "auto";
 
 /**
- * O mesmo processo (uma fatura recebida por email) feito à mão e com automação.
- * As duas versões ocupam o mesmo espaço, para a página não saltar ao alternar.
+ * Comparação interativa: o mesmo processo (uma fatura recebida por email)
+ * feito à mão e com automação. Alterna sozinho até o visitante escolher.
  */
 export function BeforeAfter() {
   const { t } = useI18n();
   const b = t.beforeAfter;
   const [mode, setMode] = useState<Mode>("manual");
+  const [touched, setTouched] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "-120px" });
+
+  useEffect(() => {
+    if (touched || !inView) return;
+    const id = window.setInterval(() => setMode((m) => (m === "manual" ? "auto" : "manual")), 6500);
+    return () => window.clearInterval(id);
+  }, [touched, inView]);
+
+  const choose = (m: Mode) => {
+    setTouched(true);
+    setMode(m);
+  };
+
   const auto = mode === "auto";
+  const steps = auto ? b.autoSteps : b.manualSteps;
   const metrics = auto ? b.autoMetrics : b.manualMetrics;
 
   return (
-    <section id="antes-depois" className="border-t border-border bg-surface py-20 lg:py-28">
-      <div className="mx-auto max-w-6xl px-5 lg:px-8">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading title={b.title} description={b.description} />
+    <section id="antes-depois" className="bg-surface py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <SectionHeading eyebrow={b.eyebrow} title={b.title} description={b.description} />
+
+        <Reveal className="mt-10 flex justify-center">
           <div
-            role="group"
-            aria-label={b.title}
-            className="grid shrink-0 grid-cols-2 rounded-xl border border-border bg-card p-1"
+            role="tablist"
+            aria-label={b.eyebrow}
+            className="relative inline-grid grid-cols-2 rounded-full border border-border bg-card p-1 shadow-soft"
           >
             {(["manual", "auto"] as const).map((m) => (
               <button
                 key={m}
-                type="button"
-                aria-pressed={mode === m}
-                onClick={() => setMode(m)}
+                role="tab"
+                aria-selected={mode === m}
+                onClick={() => choose(m)}
                 className={cn(
-                  "cursor-pointer rounded-lg px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                  mode !== m && "text-muted-foreground hover:text-foreground",
-                  mode === m && m === "manual" && "bg-foreground text-background",
-                  mode === m && m === "auto" && "bg-primary text-primary-foreground",
+                  "relative z-10 flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors sm:px-6",
+                  mode === m
+                    ? "text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
+                {mode === m && (
+                  <motion.span
+                    layoutId="ba-pill"
+                    className={cn(
+                      "absolute inset-0 -z-10 rounded-full",
+                      m === "auto" ? "gradient-primary" : "bg-foreground/80",
+                    )}
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                {m === "auto" ? <Zap className="size-4" /> : <Hand className="size-4" />}
                 {m === "auto" ? b.autoLabel : b.manualLabel}
               </button>
             ))}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <div ref={ref} className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+          {/* Passos do processo */}
           <div
             className={cn(
-              "grid rounded-xl border bg-card p-4 transition-colors sm:p-7",
-              auto ? "border-primary" : "border-border",
+              "relative overflow-hidden rounded-3xl border bg-card p-6 transition-colors duration-500 sm:p-8",
+              auto ? "border-primary/40 shadow-elegant" : "border-border shadow-soft",
             )}
           >
-            <Steps steps={b.manualSteps} active={!auto} />
-            <Steps steps={b.autoSteps} active={auto} highlight />
+            {auto && <div className="gradient-hero pointer-events-none absolute inset-0" />}
+            <AnimatePresence mode="wait">
+              <motion.ol
+                key={mode}
+                className="relative space-y-3"
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                variants={{
+                  visible: { transition: { staggerChildren: auto ? 0.12 : 0.18 } },
+                  exit: { opacity: 0, transition: { duration: 0.2 } },
+                }}
+              >
+                {steps.map((step, i) => (
+                  <motion.li
+                    key={step}
+                    variants={{
+                      hidden: { opacity: 0, x: auto ? 16 : -16 },
+                      visible: { opacity: 1, x: 0 },
+                    }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className={cn(
+                      "flex items-center gap-4 rounded-2xl border px-4 py-3",
+                      auto ? "border-primary/20 bg-card/80" : "border-border bg-surface",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "flex size-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold",
+                        auto
+                          ? "gradient-primary text-primary-foreground"
+                          : "bg-muted text-muted-foreground",
+                      )}
+                    >
+                      {auto && i === 1 ? <Sparkles className="size-4" /> : i + 1}
+                    </span>
+                    <span className="text-sm font-medium">{step}</span>
+                    {!auto && (
+                      <Clock className="ml-auto size-4 shrink-0 text-muted-foreground/60" />
+                    )}
+                    {auto && <Zap className="ml-auto size-4 shrink-0 text-primary" />}
+                  </motion.li>
+                ))}
+              </motion.ol>
+            </AnimatePresence>
           </div>
 
-          <dl className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 lg:gap-5">
+          {/* Indicadores */}
+          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
             {b.metricLabels.map((label, i) => (
               <div
                 key={label}
                 className={cn(
-                  "flex flex-col justify-center rounded-xl border bg-card px-6 py-5 transition-colors",
-                  auto ? "border-primary" : "border-border",
+                  "rounded-2xl border bg-card p-5 transition-colors duration-500",
+                  auto ? "border-primary/30" : "border-border",
                 )}
               >
-                <dt className="text-sm text-muted-foreground">{label}</dt>
-                <dd
-                  className={cn(
-                    "mt-1 text-xl font-semibold tracking-tight transition-colors lg:text-2xl",
-                    auto && "text-primary",
-                  )}
-                >
-                  {metrics[i]}
-                </dd>
+                <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  {label}
+                </p>
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={metrics[i]}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.3 }}
+                    className={cn(
+                      "mt-2 text-xl font-semibold tracking-tight",
+                      auto ? "text-gradient" : "text-foreground",
+                    )}
+                  >
+                    {metrics[i]}
+                  </motion.p>
+                </AnimatePresence>
               </div>
             ))}
-          </dl>
+          </div>
         </div>
-        <p className="mt-5 text-sm text-muted-foreground">{b.note}</p>
+
+        <p className="mt-6 text-center text-xs text-muted-foreground">{b.note}</p>
       </div>
     </section>
-  );
-}
-
-function Steps({
-  steps,
-  active,
-  highlight = false,
-}: {
-  steps: string[];
-  active: boolean;
-  highlight?: boolean;
-}) {
-  return (
-    <ol
-      className={cn(
-        "col-start-1 row-start-1 grid auto-rows-fr gap-3 transition-opacity duration-200",
-        !active && "invisible opacity-0",
-      )}
-    >
-      {steps.map((step, i) => (
-        <li
-          key={step}
-          className={cn(
-            "flex items-center gap-4 rounded-lg border px-4 py-3",
-            highlight ? "border-primary/30 bg-card" : "border-border bg-surface",
-          )}
-        >
-          <span
-            aria-hidden
-            className={cn(
-              "flex size-8 shrink-0 items-center justify-center rounded-md text-sm font-semibold",
-              highlight ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
-            )}
-          >
-            {i + 1}
-          </span>
-          <span className="font-medium">{step}</span>
-        </li>
-      ))}
-    </ol>
   );
 }

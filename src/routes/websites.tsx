@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Closing } from "@/components/site/Closing";
+import { WebsiteSteps } from "@/components/site/WebsiteSteps";
 import { Faq } from "@/components/site/Faq";
 import { Websites } from "@/components/site/Websites";
 import { PageLayout } from "@/components/site/PageLayout";
@@ -11,7 +13,9 @@ function WebsitesPage() {
   return (
     <PageLayout meta={t.pages.websites}>
       <Websites />
-      <Faq title={t.websitesPage.faqTitle} items={t.websitesPage.faq} />
+      <WebsiteSteps />
+      <Faq eyebrow={t.faq.eyebrow} title={t.websitesPage.faqTitle} items={t.websitesPage.faq} />
+      <Closing />
     </PageLayout>
   );
 }

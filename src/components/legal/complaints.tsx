@@ -9,7 +9,7 @@ const nif = company.nif ? ` (NIF ${company.nif})` : "";
 
 function BookCard({ name, note, cta }: { name: string; note: string; cta: string }) {
   return (
-    <div className="my-8 flex flex-col items-start gap-4 rounded-md border border-border bg-surface p-6 sm:flex-row sm:items-center">
+    <div className="my-8 flex flex-col items-start gap-4 rounded-2xl border border-border bg-surface p-6 sm:flex-row sm:items-center">
       <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent">
         <BookOpen className="size-6 text-accent-foreground" />
       </span>
@@ -17,7 +17,7 @@ function BookCard({ name, note, cta }: { name: string; note: string; cta: string
         <p className="mt-0 font-semibold text-foreground">{name}</p>
         <p className="mt-1 text-sm">{note}</p>
       </div>
-      <Button asChild size="lg" className="text-primary-foreground no-underline">
+      <Button asChild variant="hero" size="lg" className="text-primary-foreground no-underline">
         <a href={LIVRO_RECLAMACOES_URL} target="_blank" rel="noopener noreferrer">
           {cta} <ExternalLink />
         </a>

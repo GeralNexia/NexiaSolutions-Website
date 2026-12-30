@@ -2,6 +2,9 @@ import { useEffect } from "react";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { Closing } from "@/components/site/Closing";
+import { Problems } from "@/components/site/Problems";
+import { Sectors } from "@/components/site/Sectors";
+import { SiteIntro } from "@/components/site/SiteIntro";
 import { Hero } from "@/components/site/Hero";
 import { PageLayout } from "@/components/site/PageLayout";
 import { Services } from "@/components/site/Services";
@@ -56,15 +59,21 @@ function Index() {
     const id = sectionFromSlug(section);
     if (!id) return;
     // Espera pelo render inicial antes de fazer scroll.
-    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 60);
+    const timer = window.setTimeout(
+      () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
+      60,
+    );
     return () => window.clearTimeout(timer);
   }, [section]);
 
   return (
     <PageLayout meta={t.meta}>
+      <SiteIntro />
       <Hero />
+      <Problems />
       <Services />
       <BeforeAfter />
+      <Sectors />
       <UseCases />
       <Closing />
     </PageLayout>

@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
+import { motion } from "motion/react";
 import { Check, Globe, Menu, Moon, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { SiteLink } from "./SiteLink";
+import { SiteLink } from "@/components/site/SiteLink";
 import { PAGES } from "@/lib/site-map";
 import { languages, useI18n } from "@/i18n";
 import {
@@ -14,6 +15,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const linkIds = ["servicos", "websites", "calculadora", "processo", "contacto"] as const;
+
+// A barra só desliza na primeira página aberta, não ao mudar de página.
+let entered = false;
 
 export function Navbar() {
   const { t, lang, setLang } = useI18n();
@@ -45,19 +49,30 @@ export function Navbar() {
   };
 
   const { pathname } = useLocation();
+  const path = pathname.replace(/\/+$/, "");
   const isCurrent = (id: (typeof linkIds)[number]) =>
-    pathname.replace(/\/+$/, "") === (id === "servicos" ? "/servicos" : PAGES[id]);
+    path === (id === "servicos" ? "/servicos" : PAGES[id]);
+  // Fora da página inicial a barra tem sempre fundo (a página de websites começa escura).
+  const solid = scrolled || (Object.values(PAGES) as string[]).includes(path);
+
+  useEffect(() => {
+    entered = true;
+  }, []);
 
   const logoSrc = `${import.meta.env.BASE_URL}nexia-logo.png`;
 
   return (
-    <header
+    <motion.header
+      initial={entered ? false : { y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b bg-background transition-colors",
-        scrolled || open ? "border-border" : "border-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        solid ? "glass-panel shadow-soft" : "border-b border-transparent",
+        path === PAGES.websites && "!bg-background/95",
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 lg:px-8">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
         <SiteLink
           target="home"
           className="flex items-center gap-2.5 cursor-pointer"
@@ -66,7 +81,7 @@ export function Navbar() {
           <img
             src={logoSrc}
             alt="Nexia Solutions"
-            className="h-8 w-auto rounded-md"
+            className="h-8 w-auto rounded-lg"
             loading="eager"
           />
           <span className="text-[17px] font-semibold tracking-tight">
@@ -81,7 +96,7 @@ export function Navbar() {
               target={l.id}
               aria-current={isCurrent(l.id) ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent/60 hover:text-foreground",
+                "rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent/60 hover:text-foreground",
                 isCurrent(l.id) ? "text-foreground font-medium" : "text-muted-foreground",
               )}
             >
@@ -120,7 +135,7 @@ export function Navbar() {
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t.nav.toggleTheme}>
             {dark ? <Sun /> : <Moon />}
           </Button>
-          <Button className="hidden sm:inline-flex" asChild>
+          <Button variant="hero" className="hidden sm:inline-flex" asChild>
             <SiteLink target="contacto">{t.nav.cta}</SiteLink>
           </Button>
           <Button
@@ -136,7 +151,11 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-background lg:hidden">
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          className="glass-panel overflow-hidden lg:hidden"
+        >
           <div className="flex flex-col p-4">
             {links.map((l) => (
               <SiteLink
@@ -145,7 +164,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 aria-current={isCurrent(l.id) ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-2.5 text-sm hover:bg-accent/60 hover:text-foreground",
+                  "rounded-lg px-3 py-2.5 text-sm hover:bg-accent/60 hover:text-foreground",
                   isCurrent(l.id) ? "text-foreground font-medium" : "text-muted-foreground",
                 )}
               >
@@ -153,8 +172,8 @@ export function Navbar() {
               </SiteLink>
             ))}
           </div>
-        </div>
+        </motion.div>
       )}
-    </header>
+    </motion.header>
   );
 }

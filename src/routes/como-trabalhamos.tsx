@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Closing } from "@/components/site/Closing";
+import { WhyUs } from "@/components/site/WhyUs";
 import { Faq } from "@/components/site/Faq";
 import { Process } from "@/components/site/Process";
 import { PageLayout } from "@/components/site/PageLayout";
@@ -11,7 +13,9 @@ function ProcessPage() {
   return (
     <PageLayout meta={t.pages.processo}>
       <Process />
-      <Faq title={t.faq.title} items={t.faq.items} />
+      <WhyUs />
+      <Faq eyebrow={t.faq.eyebrow} title={t.faq.title} items={t.faq.items} />
+      <Closing />
     </PageLayout>
   );
 }

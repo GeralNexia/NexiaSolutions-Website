@@ -34,8 +34,9 @@ export function LegalLayout({
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-28 pb-24 lg:pt-36">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[220px_1fr] lg:px-8">
+      <main className="relative overflow-hidden pt-28 pb-24 lg:pt-36">
+        <div className="gradient-hero pointer-events-none absolute inset-x-0 top-0 h-96" />
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[220px_1fr] lg:px-8">
           <aside className="hidden lg:block">
             <nav aria-label={t.legal.info} className="sticky top-28 space-y-1">
               <p className="mb-3 px-3 text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -45,7 +46,7 @@ export function LegalLayout({
                 <Link
                   key={p.to}
                   to={p.to}
-                  className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground"
+                  className="block rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground"
                   activeProps={{ className: "bg-accent text-accent-foreground font-medium" }}
                 >
                   {t.legal.pages[p.to]}
@@ -56,38 +57,43 @@ export function LegalLayout({
 
           <article className="min-w-0">
             <Link
-              to="/{-$section}"
-              params={{ section: undefined }}
+              to="/{-$section}" params={{ section: undefined }}
               className="flex w-fit items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
             >
               <ArrowLeft className="size-4" /> {t.legal.back}
             </Link>
-            <h1 className="mt-6 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            <span className="mt-6 inline-flex items-center rounded-full border border-border bg-accent/60 px-3 py-1 text-xs font-medium tracking-wide text-accent-foreground uppercase">
+              {t.legal.info}
+            </span>
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               {pageTitle}
             </h1>
             <p className="mt-3 text-sm text-muted-foreground">
               {t.legal.lastUpdated}:{" "}
-              {new Intl.DateTimeFormat(lang === "pt" ? "pt-PT" : lang, {
-                dateStyle: "long",
-              }).format(new Date(`${company.legalLastUpdated}T12:00:00`))}
+              {new Intl.DateTimeFormat(lang === "pt" ? "pt-PT" : lang, { dateStyle: "long" }).format(
+                new Date(`${company.legalLastUpdated}T12:00:00`),
+              )}
             </p>
 
             {lang !== "pt" && t.legal.ptOnlyNotice && (
-              <p className="mt-6 rounded-md border border-primary/30 bg-accent/60 px-5 py-4 text-sm text-accent-foreground">
+              <p className="mt-6 rounded-2xl border border-primary/30 bg-accent/60 px-5 py-4 text-sm text-accent-foreground">
                 {t.legal.ptOnlyNotice}
               </p>
             )}
 
-            <div className="legal-prose mt-10 max-w-3xl border-t border-border pt-8">
+            <div className="legal-prose mt-10 rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-10">
               {children}
             </div>
 
-            <nav aria-label={t.legal.otherDocs} className="mt-10 flex flex-wrap gap-2 lg:hidden">
+            <nav
+              aria-label={t.legal.otherDocs}
+              className="mt-10 flex flex-wrap gap-2 lg:hidden"
+            >
               {legalPages.map((p) => (
                 <Link
                   key={p.to}
                   to={p.to}
-                  className="rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                  className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
                   activeProps={{ className: "border-primary/50 text-primary" }}
                 >
                   {t.legal.pages[p.to]}

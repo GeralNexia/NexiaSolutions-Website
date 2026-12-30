@@ -30,7 +30,7 @@ export function SiteLink({ target, onClick, ...props }: SiteLinkProps) {
       resetScroll={false}
       onClick={(e) => {
         // Já na página inicial: volta à secção mesmo que o endereço não mude.
-        document.getElementById(target)?.scrollIntoView();
+        document.getElementById(target)?.scrollIntoView({ behavior: "smooth" });
         onClick?.(e);
       }}
       {...props}

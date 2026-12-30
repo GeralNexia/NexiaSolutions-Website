@@ -1,21 +1,27 @@
+import { Reveal, SectionHeading } from "./Reveal";
 import { useI18n } from "@/i18n";
-import { SectionHeading } from "./SectionHeading";
 
 export function CalculatorMethod() {
   const { t } = useI18n();
-  const m = t.calculatorMethod;
   return (
-    <section className="py-20 lg:py-24">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[1fr_1.8fr] lg:gap-20 lg:px-8">
-        <SectionHeading title={m.title} />
-        <dl className="divide-y divide-border">
-          {m.items.map((it) => (
-            <div key={it.title} className="py-5 first:pt-0 last:pb-0">
-              <dt className="text-lg font-semibold">{it.title}</dt>
-              <dd className="mt-1 leading-relaxed text-muted-foreground">{it.text}</dd>
-            </div>
+    <section className="bg-surface py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <SectionHeading eyebrow={t.calculator.eyebrow} title={t.calculatorMethod.title} />
+        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {t.calculatorMethod.items.map((s, i) => (
+            <li key={s.title}>
+              <Reveal delay={i * 0.07} className="h-full">
+                <div className="card-hover h-full rounded-2xl border border-border bg-card p-6 shadow-soft">
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-accent font-semibold text-accent-foreground">
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-5 text-base font-semibold">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+                </div>
+              </Reveal>
+            </li>
           ))}
-        </dl>
+        </ol>
       </div>
     </section>
   );
