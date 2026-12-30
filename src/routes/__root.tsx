@@ -1,10 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-} from "@tanstack/react-router";
+import { Outlet, Link, createRootRouteWithContext, useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
@@ -29,48 +24,48 @@ function NotFoundComponent() {
   }, [t, lang]);
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-5 py-16">
-      <div className="gradient-hero pointer-events-none absolute inset-0" />
-      <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
-      <div className="relative w-full max-w-xl text-center">
-        <Link to="/{-$section}" params={{ section: undefined }} className="inline-flex items-center gap-2.5" aria-label="Nexia Solutions — início">
-          <img src={logoSrc} alt="" className="h-9 w-auto rounded-lg" />
+    <div className="flex min-h-screen items-center bg-background px-5 py-16">
+      <div className="mx-auto w-full max-w-xl">
+        <Link
+          to="/{-$section}"
+          params={{ section: undefined }}
+          className="inline-flex items-center gap-2.5"
+          aria-label="Nexia Solutions, início"
+        >
+          <img src={logoSrc} alt="" className="h-9 w-auto rounded-md" />
           <span className="text-lg font-semibold tracking-tight">
             Nexia <span className="font-normal text-muted-foreground">Solutions</span>
           </span>
         </Link>
 
-        <p className="text-gradient mt-10 text-8xl font-bold tracking-tighter sm:text-9xl">404</p>
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-          {t.notFound.title}
-        </h1>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {t.notFound.text}
-        </p>
+        <p className="mt-12 text-lg font-semibold text-primary">404</p>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight">{t.notFound.title}</h1>
+        <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t.notFound.text}</p>
 
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
-            to="/{-$section}" params={{ section: undefined }}
-            className="gradient-primary inline-flex h-11 items-center justify-center gap-2 rounded-lg px-6 text-sm font-medium text-primary-foreground shadow-elegant transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
+            to="/{-$section}"
+            params={{ section: undefined }}
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             {t.notFound.home}
           </Link>
           <a
             href={sectionHref("contacto")}
-            className="glass-panel inline-flex h-11 items-center justify-center gap-2 rounded-lg px-6 text-sm font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border px-6 text-sm font-medium text-foreground transition-colors hover:border-foreground"
           >
             {t.notFound.cta}
           </a>
         </div>
 
         <div className="mt-10 border-t border-border pt-6">
-          <p className="text-xs tracking-wide text-muted-foreground uppercase">{t.notFound.maybe}</p>
-          <div className="mt-3 flex flex-wrap justify-center gap-2">
+          <p className="text-sm text-muted-foreground">{t.notFound.maybe}</p>
+          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
             {quickLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="underline underline-offset-4 hover:text-primary"
               >
                 {l.label}
               </a>
@@ -89,12 +84,8 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          {t.error.title}
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t.error.text}
-        </p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{t.error.title}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t.error.text}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -106,7 +97,8 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
             {t.error.retry}
           </button>
           <Link
-            to="/{-$section}" params={{ section: undefined }}
+            to="/{-$section}"
+            params={{ section: undefined }}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             {t.error.home}

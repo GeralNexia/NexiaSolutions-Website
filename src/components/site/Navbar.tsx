@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
 import { Check, Globe, Menu, Moon, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -48,26 +47,24 @@ export function Navbar() {
   const logoSrc = `${import.meta.env.BASE_URL}nexia-logo.png`;
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "glass-panel shadow-soft" : "border-b border-transparent",
+        "fixed inset-x-0 top-0 z-50 border-b bg-background transition-colors",
+        scrolled || open ? "border-border" : "border-transparent",
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 lg:px-8">
         <a
           href={sectionHref()}
-          data-section-link onClick={handleSectionClick(undefined)}
+          data-section-link
+          onClick={handleSectionClick(undefined)}
           className="flex items-center gap-2.5 cursor-pointer"
           aria-label="Nexia Solutions"
         >
           <img
             src={logoSrc}
             alt="Nexia Solutions"
-            className="h-8 w-auto rounded-lg"
+            className="h-8 w-auto rounded-md"
             loading="eager"
           />
           <span className="text-[17px] font-semibold tracking-tight">
@@ -80,10 +77,11 @@ export function Navbar() {
             <a
               key={l.id}
               href={sectionHref(l.id)}
-              data-section-link onClick={handleSectionClick(l.id)}
+              data-section-link
+              onClick={handleSectionClick(l.id)}
               aria-current={activeSection === l.id ? "location" : undefined}
               className={cn(
-                "rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent/60 hover:text-foreground",
+                "rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent/60 hover:text-foreground",
                 activeSection === l.id ? "text-foreground font-medium" : "text-muted-foreground",
               )}
             >
@@ -95,7 +93,12 @@ export function Navbar() {
         <div className="flex items-center gap-1 sm:gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="gap-1.5 px-2" aria-label={t.nav.language}>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="gap-1.5 px-2"
+                aria-label={t.nav.language}
+              >
                 <Globe />
                 <span className="text-xs font-medium">{currentLang.short}</span>
               </Button>
@@ -114,16 +117,15 @@ export function Navbar() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleTheme}
-            aria-label={t.nav.toggleTheme}
-          >
+          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t.nav.toggleTheme}>
             {dark ? <Sun /> : <Moon />}
           </Button>
-          <Button variant="hero" className="hidden sm:inline-flex" asChild>
-            <a href={sectionHref("contacto")} data-section-link onClick={handleSectionClick("contacto")}>
+          <Button className="hidden sm:inline-flex" asChild>
+            <a
+              href={sectionHref("contacto")}
+              data-section-link
+              onClick={handleSectionClick("contacto")}
+            >
               {t.nav.cta}
             </a>
           </Button>
@@ -140,20 +142,17 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          className="glass-panel overflow-hidden lg:hidden"
-        >
+        <div className="border-t border-border bg-background lg:hidden">
           <div className="flex flex-col p-4">
             {links.map((l) => (
               <a
                 key={l.id}
                 href={sectionHref(l.id)}
-                data-section-link onClick={handleSectionClick(l.id, () => setOpen(false))}
+                data-section-link
+                onClick={handleSectionClick(l.id, () => setOpen(false))}
                 aria-current={activeSection === l.id ? "location" : undefined}
                 className={cn(
-                  "rounded-lg px-3 py-2.5 text-sm hover:bg-accent/60 hover:text-foreground",
+                  "rounded-md px-3 py-2.5 text-sm hover:bg-accent/60 hover:text-foreground",
                   activeSection === l.id ? "text-foreground font-medium" : "text-muted-foreground",
                 )}
               >
@@ -161,8 +160,8 @@ export function Navbar() {
               </a>
             ))}
           </div>
-        </motion.div>
+        </div>
       )}
-    </motion.header>
+    </header>
   );
 }

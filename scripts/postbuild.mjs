@@ -16,6 +16,10 @@ if (sectionSlugs.length === 0) {
   process.exit(1);
 }
 
+// Endereços antigos que continuam a funcionar (OLD_SLUGS em src/lib/navigation.ts).
+const oldSlugsBlock = navigation.match(/const OLD_SLUGS[^=]*= \{([\s\S]*?)\};/)?.[1] ?? "";
+sectionSlugs.push(...[...oldSlugsBlock.matchAll(/^\s*"?([\w-]+)"?:/gm)].map((m) => m[1]));
+
 const routes = [
   ...sectionSlugs,
   // Páginas legais

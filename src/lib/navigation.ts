@@ -15,18 +15,24 @@ export const SECTIONS = [
   { id: "calculadora", slug: "calculadora" },
   { id: "websites", slug: "websites" },
   { id: "processo", slug: "como-trabalhamos" },
-  { id: "porque-nexia", slug: "porque-nexia" },
-  { id: "resultados", slug: "resultados" },
-  { id: "setores", slug: "setores" },
   { id: "casos", slug: "casos-de-utilizacao" },
   { id: "faq", slug: "faq" },
   { id: "contacto", slug: "contacto" },
 ] as const;
 
 export type SectionId = (typeof SECTIONS)[number]["id"];
-export const SECTION_SLUGS: string[] = SECTIONS.map((s) => s.slug);
 
-const slugToId = (slug: string) => SECTIONS.find((s) => s.slug === slug)?.id;
+/** Endereços de secções que já não existem: continuam a abrir, na secção mais próxima. */
+const OLD_SLUGS: Record<string, SectionId> = {
+  "porque-nexia": "servicos",
+  resultados: "calculadora",
+  setores: "casos",
+};
+
+export const SECTION_SLUGS: string[] = [...SECTIONS.map((s) => s.slug), ...Object.keys(OLD_SLUGS)];
+
+const slugToId = (slug: string): SectionId | undefined =>
+  SECTIONS.find((s) => s.slug === slug)?.id ?? OLD_SLUGS[slug];
 const idToSlug = (id: string) => SECTIONS.find((s) => s.id === id)?.slug ?? id;
 
 /**
@@ -42,7 +48,9 @@ export function currentSectionFromUrl(): string | undefined {
   const path = window.location.pathname.replace(/^\/+|\/+$/g, "");
   if (path) return slugToId(path);
   const hash = decodeURIComponent(window.location.hash.slice(1));
-  return hash ? (slugToId(hash) ?? (SECTIONS.some((s) => s.id === hash) ? hash : undefined)) : undefined;
+  return hash
+    ? (slugToId(hash) ?? (SECTIONS.some((s) => s.id === hash) ? hash : undefined))
+    : undefined;
 }
 
 /** A página atual é a página inicial (/ ou /<secção>)? */

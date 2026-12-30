@@ -30,7 +30,7 @@ export function structuredData() {
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: pt.services.eyebrow,
+      name: pt.nav.links.servicos,
       itemListElement: [pt.services.consulting, pt.services.automation, pt.services.web].map(
         (s) => ({
           "@type": "Offer",

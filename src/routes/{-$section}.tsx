@@ -7,21 +7,17 @@ import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { SavingsCalculator } from "@/components/site/SavingsCalculator";
 import { Websites } from "@/components/site/Websites";
 import { Process } from "@/components/site/Process";
-import { WhyUs } from "@/components/site/WhyUs";
-import { Stats } from "@/components/site/Stats";
-import { Sectors } from "@/components/site/Sectors";
 import { UseCases } from "@/components/site/UseCases";
 import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
-import { SiteIntro } from "@/components/site/SiteIntro";
 import { FloatingContact } from "@/components/site/FloatingContact";
 import { useEffect } from "react";
 import { SECTION_SLUGS, scrollToSectionOnLoad } from "@/lib/navigation";
 import { useI18n } from "@/i18n";
+import { pt } from "@/i18n/pt";
 
-const description =
-  "Consultoria e melhoria de processos, automação com Inteligência Artificial e websites de excelência para empresas que querem trabalhar melhor e crescer.";
+const description = pt.meta.description;
 
 /**
  * Página inicial. Responde em "/" e nos endereços de cada secção
@@ -65,7 +61,6 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background">
-      <SiteIntro />
       <Navbar />
       <main>
         <Hero />
@@ -75,10 +70,6 @@ function Index() {
         <SavingsCalculator />
         <Websites />
         <Process />
-
-        <WhyUs />
-        <Stats />
-        <Sectors />
         <UseCases />
         <Faq />
         <Contact />
